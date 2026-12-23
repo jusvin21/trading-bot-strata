@@ -18,12 +18,15 @@ STOCK IDEAS: end-of-day trading, orders that wait for the next open, a trade jou
 """
 from __future__ import annotations
 
+import csv
+import io
 import json
 from datetime import datetime
 
 import pandas as pd
 
 import config
+from bot import safe_io, splits
 from bot.backtest import Engine, load_benchmark, load_universe
 from bot.broker import PaperBroker
 from bot.indicators import breadth
@@ -46,7 +49,11 @@ def load_fundamentals():
 def load_state():
     if not STATE.exists():
         return None
-    return json.loads(STATE.read_text())
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise RuntimeError(f"{STATE} is damaged ({e}). Copy the newest good file from "
+                           f"{STATE.parent / 'backups'} over it and run again.") from e
 
 
 def run_day(update_data: bool = True, log=print) -> dict:
@@ -90,6 +97,9 @@ def run_day(update_data: bool = True, log=print) -> dict:
         log("No new trading day since the last run (weekend, holiday, or already done today).")
         return {"new_days": 0}
 
+    if st is not None:                                # a split since the last run changes the share count
+        splits.apply(broker, st.get("recent_closes"), data, log=log)
+
     reports = []
     for d in new_days:
         n_journal = len(broker.journal)
@@ -98,18 +108,32 @@ def run_day(update_data: bool = True, log=print) -> dict:
         log(f"{d.date()}: equity Rs {broker.equity_curve[-1]['equity']:,.0f}, "
             f"{len(broker.positions)} positions, {len(broker.open_orders())} orders for next open")
 
-    # save everything
-    STATE.write_text(json.dumps({"broker": broker.to_dict(), "risk": risk.to_dict(),
+    # save everything. The CSV logs go first and state.json last: if the laptop dies in between, the
+    # next run repeats these days, and _append_csv drops the rows the broken run left behind.
+    _append_csv(config.LIVE_DIR / "journal.csv", broker.journal, new_days[0], "time")
+    _append_csv(config.LIVE_DIR / "equity.csv", broker.equity_curve, new_days[0], "time")
+    _append_csv(config.LIVE_DIR / "trades.csv", broker.round_trips, new_days[0], "exit_time")
+    safe_io.save_account(STATE, json.dumps({"broker": broker.to_dict(), "risk": risk.to_dict(),
                                  "last_day": str(new_days[-1].date()),
                                  "saved_at": datetime.now().isoformat(timespec="seconds"),
+                                 "recent_closes": splits.recent_closes(broker, data, new_days[-1]),
                                  "strategy": strategy.describe()}, indent=2))
-    _append_csv(config.LIVE_DIR / "journal.csv", broker.journal)
-    _append_csv(config.LIVE_DIR / "equity.csv", broker.equity_curve)
-    _append_csv(config.LIVE_DIR / "trades.csv", broker.round_trips)
     return {"new_days": len(new_days), "reports": reports}
 
 
-def _append_csv(path, rows):
+def _append_csv(path, rows, first_day, column):
+    """Add rows for the days from first_day on. Rows already there for those days come from a run
+    that stopped before saving the account, so they are dropped first."""
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as f:
+            old = list(csv.DictReader(f))
+        keep = [r for r in old if pd.Timestamp(r[column]) < first_day]
+        if len(keep) < len(old):
+            out = io.StringIO()
+            w = csv.DictWriter(out, fieldnames=list(old[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(keep)
+            safe_io.write_atomic(path, out.getvalue())
     if rows:
         pd.DataFrame(rows).to_csv(path, mode="a", index=False, header=not path.exists())
 

@@ -43,7 +43,7 @@ import numpy as np
 import pandas as pd
 
 import config
-from bot import costs, factors, lowvol
+from bot import costs, factors, lowvol, safe_io
 
 REGISTERED_ON = "2026-12-01"
 ADDONS = {
@@ -258,8 +258,7 @@ class Paper:
 
     def _write(self):
         if self.save:
-            self.state_file.parent.mkdir(parents=True, exist_ok=True)
-            self.state_file.write_text(json.dumps(self.state, indent=1, default=str), encoding="utf-8")
+            safe_io.save_account(self.state_file, json.dumps(self.state, indent=1, default=str))
 
     # f = adjusted / raw for a stock on a day (1.0 when the raw file has no price)
     def _f(self, i, s, rawday):
@@ -554,7 +553,7 @@ def run(source: str = "pit", log=print) -> dict:
         g["holdings"][b] = {"value": round(val, 2), "cash": round(bk["cash"], 2), "stocks": rows}
     g["rebalances"] = state["rebalances"][-len(BOOKS):]
     FWD_DIR.mkdir(parents=True, exist_ok=True)
-    (FWD_DIR / "grade.json").write_text(json.dumps(g, indent=1, default=str), encoding="utf-8")
+    safe_io.write_atomic(FWD_DIR / "grade.json", json.dumps(g, indent=1, default=str))
     return g
 
 

@@ -12,7 +12,10 @@ import sys
 from datetime import datetime
 
 import config
+from bot import runlock
 from bot.live import run_day
+
+_lock = runlock.acquire(wait=runlock.SCHEDULED_WAIT)      # held until this script ends; see bot/runlock.py
 
 if "--reset" in sys.argv and config.LIVE_DIR.exists():
     backup = config.DATA_DIR / f"live_backup_{datetime.now():%Y%m%d_%H%M%S}"
