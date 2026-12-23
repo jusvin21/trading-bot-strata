@@ -37,6 +37,26 @@ from bot.metrics import drawdown, report
 
 app = FastAPI(title="NSE Paper-Trading Bot API",
               description="Simulated money, real NSE prices and costs. Nothing here places real orders.")
+LOCAL_NAMES = {"localhost", "127.0.0.1", "[::1]"}
+
+
+def from_this_computer(host: str | None, origin: str | None) -> bool:
+    """True when the request was sent to localhost, and not by a page of some other website.
+    Any site open in the same browser can send requests to http://localhost:8000. Its own address then stands in the Origin
+    header; and a site that points its own name at this computer is given away by the Host header."""
+    name = lambda x: x[: x.index("]") + 1] if x.startswith("[") and "]" in x else x.split(":")[0]  # noqa: E731
+    if name((host or "").lower()) not in LOCAL_NAMES:
+        return False
+    return not origin or (origin.lower().startswith(("http://", "https://")) and name(origin.lower().split("//", 1)[1]) in LOCAL_NAMES)
+
+
+@app.middleware("http")
+async def only_this_computer(request, call_next):
+    if not from_this_computer(request.headers.get("host"), request.headers.get("origin")):
+        return JSONResponse({"detail": "This app answers only pages opened on this computer (http://localhost:8000)."}, status_code=403)
+    return await call_next(request)
+
+
 WEB_DIST = config.PROJECT_DIR / "web" / "dist"
 PROFILE_FILE = config.DATA_DIR / "profile.json"
 CACHE_DIR = config.DATA_DIR / "cache"

@@ -32,7 +32,7 @@ def test_moves_groups_and_words():
     assert ix["NIFTY FINANCIAL SERVICES"]["group"] == "Banks and finance"
     assert ix["INDIA VIX"]["group"] == "Volatility" and ix["NIFTY IT"]["group"] == "Sector"
     assert abs(ix["NIFTY PSU BANK"]["week_pct"] - ((0.99 ** 5) - 1) * 100) < 0.01
-    assert abs(ix["NIFTY FINANCIAL SERVICES"]["month_pct"] - ((1.006 ** 20) - 1) * 100) < 0.01
+    assert abs(ix["NIFTY FINANCIAL SERVICES"]["month_pct"] - ((1.006 ** 21) - 1) * 100) < 0.01      # 21 sessions, as in the Nifty line
     gold = [x for x in t["etfs"] if x["group"] == "Gold ETFs"]
     assert gold[0]["name"] == "GOLDIETF" and "RELIANCE" not in [x["name"] for x in t["etfs"]]   # most traded first
     assert any("PSU BANK" in l for l in t["lines"]) and any("Gold ETFs" in l for l in t["lines"])

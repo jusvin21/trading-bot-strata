@@ -403,3 +403,17 @@ The Day 5–6 bot **lost 2.8%** on the locked year (Dec 2025 – Nov 2026) **whi
 - **Elsewhere, no choice made on it** (`final/extras26.json`): calm winners made 16.3% a year, worst fall -19.4%, in India 2015 - Oct 2021 (yardstick 8.8%, -56.5%) and 17.9%, -32.9%, in India 1998-2013 (13.5%, -71.7%). London 7.9%, -22.2% (10.4%, -49.0%). China 7.3%, -39.0% (-1.1%, -78.6%). Warning: the brakes were designed on those Indian years, and a different "momentum + calm" recipe found no edge on Jan 2023 - Nov 2026 (Day 15).
 - **Stop:** the US years 1973-2026 are used up. No further tuning on them. The live paper books and the Nov 2021 - Nov 2026 India rule are unchanged.
 - **Tests:** `tests/test_library.py`, 59 pass. The US tables (`data/us26/`, 480 MB) stay out of the project folder; `step26_us_data.py` rebuilds them.
+
+## Bug fixes (23 Dec 2026, built in the cloud)
+
+- **The event kit lost days, the most serious one.** `kit/data.py` guessed the date format from the first line. A file with Indian dates (31-12-2015) kept 39% of its days, some of them on wrong dates, and nothing warned about it. YYYYMMDD dates all landed on 1 January 1970, prices written as 1,234.50 became blanks, and Excel files crashed. The reader now decides day-first or month-first from the whole column, prints how it read the dates, and stops when more than one date in twenty cannot be read. It also reads `.xlsx`, `.zip`, title lines above the table, NSE's, Yahoo's and Investing.com's layouts (`tests/test_kit_files.py`).
+- **`make_competition_notebook.bat`** still built the version 1 notebook, with whatever Python came first and without checking that Jupyter was there (it is missing in the laptop's environment). It now takes the organisers' file, uses the project's environment, installs what is missing and builds version 2.
+- **A third of the news was not news:** 5,672 of 16,273 stored items in December were daily fund prices, and 2,315 of them were pinned to shares such as BSE or HDFCAMC. They are dropped when news is fetched, saved and loaded.
+- **Missed evenings:** 7 and 15 December had no insights because the laptop was off. The evening run now makes the missing ones, each from that day's prices only, marks them as made late and grades the watch lists that were waiting.
+- **One length for a month:** themes used 20 sessions and insights 21. Both use 21 now.
+- **Industries:** 181 of the 598 screened shares had none. They now fall back on FinanceDatabase, translated to NSE's names only where at least 85% of the known shares agree. It describes shares; no rule picks by it.
+- **The web app answers this computer only.** Any website open in the same browser could send requests to localhost:8000; those now get an error (`tests/test_api_local.py`).
+- **Checked, nothing to fix:** Yahoo's Nifty 50 equals NSE's own file on all 31 days we hold, and days missing at Yahoo were already filled from NSE. A day that is still missing is now reported instead of dropped silently.
+- **Books report** says what is not counted: dividends, interest on idle cash, tax.
+- **Set-up:** `requirements.txt` holds the versions the laptop runs and no longer asks for Streamlit. README rewritten. Tests that need our price files are left out with a message when `data/` is missing.
+- The rules of the paper books are unchanged. 220 tests pass.

@@ -36,6 +36,21 @@ def test_parse_and_no_article_text():
     print("PASS read: RSS and Atom parsed, duplicate dropped, newspaper text not stored, filing subject kept")
 
 
+def test_fund_nav_notices_are_dropped():
+    """Real wording from NSE's feed, December 2026: it was tagged to HDFCAMC and BSE as if it were company news."""
+    who = "HDFC Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of HDFC Mutual Fund - HDFC BSE 500 ETF"
+    nav = [{"source": "NSE announcements", "kind": "filing", "title": "HDFC Mutual Fund - HDFC BSE 500 ETF: Declaration of NAV", "link": "https://nse.example/1",
+            "summary": who, "published": "2026-12-08T09:00:00+05:30"},
+           {"source": "NSE announcements", "kind": "filing", "title": "HDFC Mutual Fund - HDFC BSE 500 ETF", "link": "https://nse.example/2", "summary": who,
+            "published": "2026-12-08T09:00:00+05:30"}]
+    real = {"source": "NSE announcements", "kind": "filing", "title": "HDFC Asset Management Company Limited: Press Release", "link": "https://nse.example/3",
+            "summary": "", "published": "2026-12-08T09:00:00+05:30"}
+    paper = {"source": "Paper", "kind": "news", "title": "HDFC AMC: net asset value of its funds rises", "link": "https://nse.example/4", "summary": "",
+             "published": "2026-12-08T09:00:00+05:30"}
+    assert news.dedupe(nav + [real, paper]) == [real, paper]
+    print("PASS fund notices: nightly NAV filings are dropped, the company's own filing and headlines stay")
+
+
 def test_untidy_feed_is_repaired():
     bad = RSS.replace(b"Market wrap: Nifty", b"Market wrap\x0b: S&P and Nifty")
     x = news.parse_feed(bad, "Paper", "news")

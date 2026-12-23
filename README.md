@@ -1,91 +1,60 @@
 # NSE paper-trading bot (Techkriti 2027)
 
-Simulated money, real NSE prices, real costs. Nothing here places real orders.
+Simulated money, real NSE prices, real costs. Nothing here places real orders. An educational project, not advice.
 
-## Week plan (build), then 1 month of paper trading
+## What it does
 
-| Day | Build | Exit check |
-| --- | --- | --- |
-| 1 (Sat 28 Nov) | Setup + data layer | step1 and step2 pass on your laptop |
-| 2 | Paper broker with real NSE costs | a hand-calculated trade matches to the paisa |
-| 3 | Backtest engine + baseline strategy | engine cannot read future candles |
-| 4 | Metrics + walk-forward testing | in-sample vs out-of-sample report |
-| 5 | Analysts: technical, fundamental, market context | each beats the baseline or is cut |
-| 6 | Risk manager + live paper-trading loop | runs a full market day unattended |
-| 7 | Dashboard (Streamlit) | demo runs end to end |
-| then 4 weeks | Live paper trading | daily journal, weekly review |
-| 8 | React + FastAPI app, risk groups (predictor phase 1) | Low < Medium < High forward volatility every year |
+- **Every evening** it reads the day's prices, updates the paper accounts and writes the reports: the 500-share screen, the
+  daily insights, the order sheets, the paper books and the monthly letter.
+- **A web app on your own computer** shows all of it. Double-click `run_app.bat`, then open http://localhost:8000. The app answers
+  only pages opened on this computer. Every endpoint is listed at http://localhost:8000/docs.
+- **A competition kit** (`kit/`) tests a trading strategy on any price file and writes a notebook that explains the result.
 
-## The app (React + FastAPI)
+## Set-up on Windows
 
-Double-click **run_app.bat**. It installs FastAPI the first time, starts the server and opens
-http://localhost:8000. Pages: Today's picks, My profile (risk quiz), Risk groups, Live paper account,
-Stock deep-dive, Analysts today, Backtest, Research & holdout, Cost calculator.
-Every endpoint is listed at http://localhost:8000/docs. See `learn/DAY8_react_fastapi.md`.
-
-The React source is in `web/src`; the built app is in `web/dist`, so you need Node.js only to edit it.
-
-## First-time setup on Windows
-
-Open **Command Prompt** (Start menu, type `cmd`) and run, one line at a time:
+Install Python 3.12 or newer from python.org and tick "Add Python to PATH". Then open Command Prompt:
 
 ```
 cd %USERPROFILE%\Downloads\trading-bot
-python --version
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-If `python --version` fails, install Python 3.11+ from python.org and tick
-"Add Python to PATH" during install.
-
-Every later session you only need:
-
-```
-cd %USERPROFILE%\Downloads\trading-bot
-venv\Scripts\activate
-```
-
-## Run the steps
-
-```
 python step1_check_setup.py
 python step2_get_data.py
-python step2_get_data.py intraday
-python -m tests.test_broker
-python step3_paper_broker.py
-python -m tests.test_lookahead
-python step4_backtest.py
-python step5_walkforward.py
-python step6_compare.py          (day 5: ~10-15 min)
-python step2_get_data.py fundamentals
-python step7_live.py             (day 6: after 3:45 PM on a trading day)
 ```
 
-Read `learn/` for what each step teaches, in coding and in stock-market terms.
+Double-click `setup_schedule.bat` once. Windows then runs `run_daily.bat` at 7:00 PM and `news_morning.bat` at 9:00 AM, Monday to
+Friday. The laptop must be on and logged in. After a missed evening the next run catches up, reports included.
 
-## Dashboard (charts and demo)
+## The event notebook
 
-Double-click **`run_dashboard.bat`**. The first time, it installs what it needs
-(a few minutes). Then your browser opens at http://localhost:8501 with three pages:
+Drag the organisers' file or folder onto `make_competition_notebook.bat`. It builds `beat_the_market.ipynb`, runs it and opens it.
 
-- **Market data:** candlestick chart with 20/50-day moving averages and volume for any saved stock, key numbers, and data-quality warnings.
-- **Demo trade:** pick a stock, amount, stop-loss and holding period; the paper broker runs the trade and shows buy/sell markers on the chart, the equity curve and the journal.
-- **Cost calculator:** every NSE charge for any trade, and the round-trip break-even.
+- It reads `.csv`, `.xlsx`, `.zip` or a folder of them: one file or sheet per share, one long table, one wide table of closes,
+  NSE's and Yahoo's own layouts.
+- Dates may be written day first or month first. The whole column decides, and the notebook prints how it read them. If more than
+  one date in twenty cannot be read, it stops with an error instead of dropping days.
+- Our engine decides at a day's close, trades at the next day's open and pays every fee. No backtesting library is used.
 
-To stop it, close the black Command Prompt window.
+## Where things are
 
-It runs only on your laptop: nothing is sent anywhere, no real orders exist.
-## Daily paper trading (day 6)
+| Folder or file | What is in it |
+| --- | --- |
+| `bot/` | the paper accounts, prices, reports, news, safety checks |
+| `api/`, `web/` | the app: FastAPI and React (`web/dist` is the built version, so Node.js is needed only to change it) |
+| `kit/` | the competition kit: file reader, engine, strategies, risk rules, statistics |
+| `step*.py` | one script per day of the project; `BUILD_LOG.md` tells what each one found |
+| `final/` | the rules written down before each test, and the results |
+| `learn/` | what each step teaches, in coding and in stock-market terms |
+| `tests/` | `python -m pytest -q`; tests that need our price files are skipped when `data/` is missing |
+| `data/` | prices, accounts and reports. It stays on the laptop and is not in this repository |
 
-- Run once after 3:45 PM on a trading day: double-click `run_daily.bat` (or `python step7_live.py`).
-- To make Windows do it every weekday at 4:15 PM: double-click `setup_schedule.bat` once.
-  Your laptop must be on and logged in at that time. If it was off, the next run catches up on missed days.
-- Everything is saved in `data/live/`: `state.json` (the account), `journal.csv`, `equity.csv`,
-  `trades.csv`, and `reports/<date>.md` (why each trade happened).
+`_old_streamlit_app/` is the first dashboard, kept for the record and not used.
 
-## TradingBot.exe (day 7)
+## Rules this project keeps
 
-Double-click `build_exe.bat` once (3-8 minutes). It creates `TradingBot.exe` in this folder.
-Keep the .exe in this folder (it reads `data/`). If the build fails, `run_dashboard.bat` does the same job.
+1. Every rule and pass mark is written down before the test it is judged by.
+2. Prices that were used once for choosing are never used again as proof.
+3. The paper books' rules stay frozen during the forward test from 1 December 2026. Bugs are fixed, rules are not changed.
+
+Industry names of shares outside NSE's own list come from [FinanceDatabase](https://github.com/JerBouma/FinanceDatabase) (MIT licence).

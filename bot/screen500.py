@@ -26,6 +26,8 @@ from __future__ import annotations
 import json
 import warnings
 from datetime import datetime
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -62,7 +64,17 @@ def _industry(pn) -> dict:
                     ind[k] = v
         except Exception:
             pass
+    for k, v in _extra_industries().items():              # last resort: shares outside NSE's own list of 500
+        if not isinstance(ind.get(k), str):
+            ind[k] = v
     return {k: v for k, v in ind.items() if isinstance(v, str)}
+
+
+@lru_cache(maxsize=1)
+def _extra_industries() -> dict:
+    """bot/content/industry_extra.json (the file says where it comes from). It describes a share; no rule picks by it."""
+    f = Path(__file__).parent / "content" / "industry_extra.json"
+    return json.loads(f.read_text(encoding="utf-8"))["industries"] if f.exists() else {}
 
 
 def held_by(state: dict | None) -> dict:
@@ -242,7 +254,8 @@ def to_markdown(s: dict, top_n: int = WATCH) -> str:
              f"Universe: {s['universe']}. Eligible shares: {m['eligible']}. "
              f"Rising over 12-1 months: {m['positive_momentum_pct']}%. Median 12-1 momentum: {f(m['median_momentum_pct'])}.",
              f"Line for the top 20: {f(m['top20_cutoff_pct'])}. Line for rank 35: {f(m['rank35_cutoff_pct'])}.", "",
-             s["honesty"], "", f"## Top {top_n}", "",
+             s["honesty"] + (" Made on a later evening, with the prices up to this close only." if s.get("made_late") else ""), "",
+             f"## Top {top_n}", "",
              "| Rank | Symbol | Zone | Risk | 12-1 mom | 1m | 3m | 6m | Vol (yr) | Rs cr/day | Held by |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for x in [x for x in s["rows"] if x["rank"] and x["rank"] <= top_n]:

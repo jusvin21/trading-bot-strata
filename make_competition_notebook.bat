@@ -1,9 +1,21 @@
 @echo off
-REM Builds and runs the competition notebooks, then opens the honest (point-in-time) one in Jupyter.
-REM   competition.ipynb      : today's 50 Nifty stocks (survivorship bias: too kind)
-REM   competition_pit.ipynb  : every NSE share, top 500 by money traded each month, incl. later-delisted ones
-REM For the organisers' data:  python make_notebook.py --data "C:\path\to\their\data" --run
+REM Builds, runs and opens the Beat the Market notebook (version 2: momentum with brakes).
+REM   Drag the organisers' file or folder onto this file, or:  make_competition_notebook.bat "C:\path\to\their\data"
+REM   .csv, .xlsx, .zip or a folder of them; kit\data.py lists the layouts it understands.
+REM   Without a file it opens the finished demo on old NSE prices.
+set "PRICES=%~f1"
 cd /d "%~dp0"
-python make_notebook.py --run
-if exist data\pit\panel.pkl python make_notebook.py --data data/pit/panel.pkl --universe-top 500 --out competition_pit.ipynb --run
-python -m notebook competition_pit.ipynb
+if exist venv\Scripts\activate.bat call venv\Scripts\activate.bat
+python -c "import nbformat, nbclient, ipykernel, notebook, openpyxl" 2>nul || pip install -q -r requirements.txt
+if "%~1"=="" (
+  python -m notebook beat_the_market_demo_india.ipynb
+  goto :eof
+)
+python make_notebook_v2.py --data "%PRICES%" --out beat_the_market.ipynb --run
+if errorlevel 1 (
+  echo.
+  echo The notebook stopped with an error. Read the last lines above.
+  pause
+  goto :eof
+)
+python -m notebook beat_the_market.ipynb

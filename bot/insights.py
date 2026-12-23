@@ -434,6 +434,7 @@ def watch_log(x: dict, folder=None, key: str = "watch") -> dict:
                                                                   "median_share_pct", "edge_pts", "beat_median"])
     if g and g["graded_on"] not in set(df["graded_on"].astype(str)):
         df = pd.concat([df, pd.DataFrame([{k: g[k] for k in df.columns}])], ignore_index=True)
+        df = df.sort_values("graded_on", key=lambda s: s.astype(str), kind="stable")       # a missed evening is graded later
         folder.mkdir(parents=True, exist_ok=True)
         df.to_csv(f, index=False)
     n = len(df)
@@ -471,7 +472,8 @@ def to_markdown(x: dict) -> str:
             out.append("| " + " | ".join(cells) + " |")
         return out
 
-    L = [f"# Daily equity insights: {x['day']}", "", f"*{x['universe']}. Facts from NSE data, not advice.*", "",
+    late = ["*Made on a later evening, with the prices up to this day's close only.*", ""] if x.get("made_late") else []
+    L = [f"# Daily equity insights: {x['day']}", "", f"*{x['universe']}. Facts from NSE data, not advice.*", "", *late,
          "## What happened and why", ""] + x["story"] + ["", "## Trend", ""] + [f"- {t}" for t in x["trend"]]
     th = x.get("themes")
     if th:
