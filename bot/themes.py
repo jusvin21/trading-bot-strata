@@ -26,6 +26,7 @@ GROUPS = [   # how an index or ETF is labelled in the report, by words in its ow
     ("Sector", r"\bIT\b|PHARMA|HEALTH|AUTO|FMCG|METAL|REALTY|ENERGY|OIL|MEDIA|INFRA|CONSUMER|CHEMICAL|"
                r"CAPITAL MARKET|DEFENCE|COMMODIT|MANUFACTUR|HOUSING|DIGITAL|TOURISM|RAIL|SERVICES"),
 ]
+MONTH = 21            # sessions in "about a month": the same number the Nifty line of the insights report and the screen use
 ETF_PATTERNS = [("Gold ETFs", r"GOLD"), ("Silver ETFs", r"SILV")]
 
 
@@ -71,14 +72,14 @@ def _moves(closes: pd.DataFrame, stale_check: bool = False) -> pd.DataFrame:
         # file was not updated for it yet; show it as missing rather than as a 0.00% day
         last = last.where(last != back(1))
     return pd.DataFrame({"close": last, "day_pct": (last / back(1) - 1) * 100,
-                         "week_pct": (last / back(5) - 1) * 100, "month_pct": (last / back(20) - 1) * 100})
+                         "week_pct": (last / back(5) - 1) * 100, "month_pct": (last / back(MONTH) - 1) * 100})
 
 
 def build(days: list[pd.Timestamp], fetch: bool = False, index_reader=None, bhav_reader=None) -> dict | None:
-    """days: the trading days up to the report day (oldest first; 21 or more for the month column)."""
+    """days: the trading days up to the report day (oldest first; 22 or more for the month column)."""
     index_reader = index_reader or (lambda d: _index_file(d, fetch))
     bhav_reader = bhav_reader or _bhav
-    days = list(days)[-21:]
+    days = list(days)[-(MONTH + 1):]
     idx = {d: index_reader(d) for d in days}
     idx = {d: t for d, t in idx.items() if t is not None and "Close" in t}
     out = {"day": str(days[-1].date()), "indices": [], "etfs": [], "lines": []}

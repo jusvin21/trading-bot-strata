@@ -1,13 +1,17 @@
-pandas>=2.0
-numpy>=1.24
-yfinance>=0.2.40
-requests>=2.31
-streamlit>=1.50
-plotly>=5.20
-fastapi>=0.110
-uvicorn>=0.29
-matplotlib>=3.7
-nbformat>=5.9
-nbclient>=0.9
-ipykernel>=6.0
-notebook>=7.0
+# What the bot, the app and the event notebook need:  pip install -r requirements.txt     (Python 3.12 or newer)
+# The pinned versions are the ones that run on the laptop every evening (read on 23 Dec 2026).
+pandas==3.1.1
+numpy==2.5.5
+yfinance==1.8.0
+requests==2.34.2
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+matplotlib==3.11.2
+pytest==9.2.0
+# Excel files of the organisers, and the notebook itself
+openpyxl>=3.1
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=7.0
+notebook>=7.5

@@ -111,6 +111,44 @@ def test_save_list_and_safe_download():
     print("PASS files: the screen saves as CSV + Markdown, is listed, and downloads refuse any other path")
 
 
+def test_missed_evenings_are_caught_up():
+    """Laptop off for two evenings: their reports are made later, from that day's prices only, and every watch list gets its grade."""
+    from bot import forward, insights, themes
+    pn, quiet = lowvol.Panel(), lambda *a: None
+    n = len(pn.days)
+    keep = forward.nse_raw, themes.build
+    forward.nse_raw = lambda d: pd.DataFrame({"Open": pn.open.loc[d], "Close": pn.close.loc[d]})
+    themes.build = lambda days, fetch=False: None
+    try:
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            on_time, broken = Path(a), Path(b)
+            for si in range(n - 9, n - 1):                                 # eight evenings in a row, nothing missed
+                insights.save(reports.day_insights(pn, si, orders.ranks(pn, si), log=quiet, folder=on_time), on_time)
+            assert reports.missed_days(pn, on_time) == [] and reports.missed_days(pn, broken) == []
+            for f in on_time.glob("insights_*.json"):
+                (broken / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+            gone = [n - 6, n - 5]
+            for si in gone:
+                (broken / f"insights_{pn.days[si].date()}.json").unlink()
+            after = insights.load_day(str(pn.days[n - 4].date()), broken)   # that evening could not grade the missing list
+            after["watch"]["graded_yesterday"] = None
+            insights.save(after, broken)
+            assert reports.missed_days(pn, broken) == gone
+            reports.catch_up(pn, log=quiet, folder=broken)
+            assert reports.missed_days(pn, broken) == []
+            for si in range(n - 9, n - 1):
+                x, y = (insights.load_day(str(pn.days[si].date()), f) for f in (on_time, broken))
+                assert [r["symbol"] for r in x["watch"]["rows"]] == [r["symbol"] for r in y["watch"]["rows"]]
+                assert x["watch"]["graded_yesterday"] == y["watch"]["graded_yesterday"], pn.days[si]
+                assert x["nifty"] == y["nifty"] and x["breadth"] == y["breadth"]
+                assert bool(y.get("made_late")) == (si in gone)
+            assert "later evening" in (broken / f"insights_{pn.days[gone[0]].date()}.md").read_text(encoding="utf-8")
+            assert (broken / f"screen500_{pn.days[gone[0]].date()}.csv").exists()
+    finally:
+        forward.nse_raw, themes.build = keep
+    print("PASS catch-up: two missed evenings give the same lists and grades as if the laptop had been on")
+
+
 def test_books_report_not_ready():
     df, md = reports.books_report({"ready": False, "reason": "not run"})
     assert df.empty and "not run" in md

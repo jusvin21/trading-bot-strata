@@ -270,6 +270,9 @@ class PitPanel:
         nifty = pd.read_csv(config.DAILY_DIR / "IDX_NSEI.csv", index_col="Date", parse_dates=True)
         nifty = nifty[~nifty.index.duplicated(keep="last")].sort_index()
         days = p["close"].index.intersection(nifty.index)
+        lost = p["close"].index[p["close"].index > nifty.index[0]].difference(nifty.index)
+        if len(lost):          # bot/nse_data.py fills these from NSE's own index file; if one is left, say so instead of dropping it silently
+            print(f"WARNING: no Nifty 50 price for {len(lost)} trading day(s), left out: {', '.join(str(d.date()) for d in lost[-5:])}")
         if not exam:
             days = days[days < pd.Timestamp(getattr(config, "LAB_EXAM_START", "2026-12-01"))]
         etfs = _etf_symbols()

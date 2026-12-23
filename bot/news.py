@@ -73,6 +73,9 @@ CATALYSTS = [
 _CAT = [(n, re.compile(p, re.I)) for n, p in CATALYSTS]
 _SUFFIX = re.compile(r"\b(limited|ltd\.?|private|pvt\.?|corporation|corp\.?|company|co\.?|india|\(india\)|"
                      r"industries|enterprises|the)\b", re.I)
+# Every night each mutual fund files the value of each of its ETFs ("Declaration of NAV"). In December 2026 that was a third
+# of everything in NSE's feed, and it was counted as news about HDFCAMC, BSE, ICICIAMC and others.
+FUND_NAV = re.compile(r"\bdeclaration of NAV\b|\bnet asset value \(per unit\)", re.I)
 MIN_NAME = 5          # a company-name core shorter than this is too easy to mistake (skipped)
 MIN_SYMBOL = 3
 
@@ -164,9 +167,16 @@ def fetch_all(http_get=None, feeds=FEEDS, log=print) -> list[dict]:
     return dedupe(items)
 
 
+def is_fund_notice(x: dict) -> bool:
+    return x.get("kind") == "filing" and bool(FUND_NAV.search(f"{x.get('title', '')} {x.get('summary', '')}"))
+
+
 def dedupe(items: list[dict]) -> list[dict]:
+    """Each item once, and no fund NAV notices. Reading, saving and loading all pass through here, so old files are cleaned too."""
     seen, out = set(), []
     for x in items:
+        if is_fund_notice(x):
+            continue
         k = x["link"] or re.sub(r"\W+", "", x["title"].lower())
         if k not in seen:
             seen.add(k)

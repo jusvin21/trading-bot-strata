@@ -61,7 +61,7 @@ def test_no_open_on_entry_is_explained():
         return t.drop(index=kept) if t is not None and str(d.date()) == rb[k]["entry"] else t
     res = dryrun.compare(pn, st, raw=raw, capital=CAPITAL)
     row = next(r for r in res["rows"] if r["book"] == "mom_buf35" and r["entry"] == rb[k]["entry"])
-    assert row["status"] == "explained" and kept in row["explained"][0], row
+    assert row["status"] == "explained" and any(kept in x for x in row["explained"]), row      # other shares may be missing too
     print(f"PASS dry run: {kept} not opening on {rb[k]['entry']} is reported as an explained difference, not a bug")
 
 

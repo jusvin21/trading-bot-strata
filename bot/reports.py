@@ -73,12 +73,90 @@ def books_report(fw: dict) -> tuple[pd.DataFrame, str]:
                       ", ".join(f"{s['symbol']} ({s['weight_pct']}%)" for s in st)]
     if fw.get("not_judged"):
         lines += ["", f"Not judged by this test: {fw['not_judged']}"]
+    lines += ["", "Not counted in these books: dividends (the Nifty 50's are about 1.3% a year), interest on idle cash, and tax on gains. "
+              "The Nifty 50 they are compared with is the price index, without its dividends either."]
     lines += ["", "Paper money only. Not advice."]
     return df, "\n".join(lines) + "\n"
 
 
+CATCH_UP = 15        # look back at most this many sessions for evenings on which the reports were not made
+
+
+def missed_days(pn, folder=REPORTS_DIR, look_back: int = CATCH_UP) -> list[int]:
+    """Rows of the panel, oldest first, that have no daily insights although older insights exist (laptop off, no internet)."""
+    have = sorted(f.stem.replace("insights_", "") for f in folder.glob("insights_*.json")) if folder.exists() else []
+    if not have:
+        return []
+    n = len(pn.days)
+    return [i for i in range(max(n - 1 - look_back, 0), n - 1) if have[0] < str(pn.days[i].date()) and str(pn.days[i].date()) not in have]
+
+
+def day_insights(pn, si: int, r: dict, books=None, items: list | None = None, log=print, folder=REPORTS_DIR) -> dict:
+    """The daily insights of row si, with themes, the grades of the earlier watch lists and the news of that day."""
+    from bot import insights, news
+    day, back = str(pn.days[si].date()), lambda k: insights.load_day(str(pn.days[si - k].date()), folder) or {}  # noqa: E731
+    th = None
+    try:
+        from bot import themes
+        th = themes.build(list(pn.days[max(si - themes.MONTH, 0):si + 1]), fetch=True)
+    except Exception as e:
+        log(f"Themes skipped: {type(e).__name__}: {e}")
+    ins = insights.daily(pn, si, r=r, books=books, prev_watch=back(1).get("watch"), prev_week=back(5).get("week_watch"), themes=th)
+    if items is not None:
+        ins["news"] = news.for_day(items, day, ins)
+    insights.watch_log(ins, folder)
+    insights.watch_log(ins, folder, key="week_watch")
+    return ins
+
+
+def catch_up(pn, items: list | None = None, log=print, folder=REPORTS_DIR) -> list[str]:
+    """Make the screen and the insights of missed evenings, each with the prices up to that evening only. A report that was
+    made on time but could not grade the missing watch list gets that grade now."""
+    from bot import insights
+    made, late = [], missed_days(pn, folder)
+    for si in late:
+        day = pn.days[si]
+        raw = forward.nse_raw(day)
+        if raw is None:
+            log(f"{day.date()}: no NSE file, its reports cannot be made")
+            continue
+        r = orders.ranks(pn, si)
+        s = screen500.snapshot(pn, r=r, prices=raw["Close"])
+        s["made_late"] = True
+        made.append(screen500.save(s, folder)["md"])
+        ins = day_insights(pn, si, r, items=items, log=log, folder=folder)
+        ins["made_late"] = True
+        made.append(insights.save(ins, folder)["md"])
+        log(f"{day.date()}: missed evening, screen and insights made now")
+    for si in sorted({s + k for s in late for k in (1, 5)} - set(late)):
+        old = insights.load_day(str(pn.days[si].date()), folder) if si < len(pn.days) - 1 else None
+        if not old:
+            continue
+        new, changed = day_insights(pn, si, orders.ranks(pn, si), log=log, folder=folder), False
+        for key, grade in (("watch", "graded_yesterday"), ("week_watch", "graded_last_week")):
+            if new[key].get(grade) and old.get(key) and not old[key].get(grade):
+                old[key] |= {grade: new[key][grade], "score": new[key]["score"]}
+                changed = True
+        if changed:
+            insights.save(old, folder)
+            log(f"{pn.days[si].date()}: grade of the earlier watch list added")
+    return made
+
+
+def read_news(pn, log=print) -> list | None:
+    """Tonight's filings and headlines (saved), plus the saved ones of the last weeks. None without internet and saved files."""
+    from bot import news
+    days = pd.date_range(pn.days[max(len(pn.days) - CATCH_UP - 2, 0)], pn.days[-1] + pd.Timedelta(days=1))
+    try:
+        log("Reading exchange filings and headlines...")
+        news.save(news.tag(news.fetch_all(log=log), news.companies_from_list()), str(pn.days[-1].date()))
+    except Exception as e:
+        log(f"News skipped: {type(e).__name__}: {e}")
+    return news.load([str(d.date()) for d in days]) or None
+
+
 def build_all(log=print) -> dict:
-    """Write the screen, the 4 order sheets and the books report for the latest close."""
+    """Write the screen, the 4 order sheets and the books report for the latest close, and catch up on missed evenings."""
     log("Loading the point-in-time price panel...")
     pn = lowvol.make_panel("pit", exam=True)
     day = pn.days[-1]
@@ -110,27 +188,10 @@ def build_all(log=print) -> dict:
     log("Writing the daily insights...")
     fw = forward.load()
     try:
-        from bot import insights, news
-        prev5 = str(pn.days[-6].date()) if len(pn.days) > 6 else None
-        th = None
-        try:
-            from bot import themes
-            th = themes.build(list(pn.days[-21:]), fetch=True)
-        except Exception as e:
-            log(f"Themes skipped: {type(e).__name__}: {e}")
-        ins = insights.daily(pn, r=r, books=fw, prev_watch=(insights.latest() or {}).get("watch"),
-                             prev_week=(insights.load_day(prev5) or {}).get("week_watch") if prev5 else None, themes=th)
-        try:                                      # news needs the internet; the report works without it
-            log("Reading exchange filings and headlines...")
-            items = news.tag(news.fetch_all(log=log), news.companies_from_list())
-            news.save(items, ins["day"])
-            prev = str((pd.Timestamp(ins["day"]) - pd.offsets.BDay(1)).date())
-            ins["news"] = news.for_day(news.load([prev, ins["day"]]), ins["day"], ins)
-        except Exception as e:
-            log(f"News skipped: {type(e).__name__}: {e}")
-        insights.watch_log(ins)
-        insights.watch_log(ins, key="week_watch")
-        made.append(insights.save(ins)["md"])
+        from bot import insights
+        items = read_news(pn, log)
+        made += catch_up(pn, items, log)          # first the missed evenings, so that their watch lists can be graded
+        made.append(insights.save(day_insights(pn, len(pn.days) - 1, r, books=fw, items=items, log=log))["md"])
     except Exception as e:                       # the insights must never stop the other reports
         log(f"Daily insights skipped: {type(e).__name__}: {e}")
 
