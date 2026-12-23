@@ -1,0 +1,36 @@
+{
+  "locked_share_days": {
+    "dev": 0.00434,
+    "old_india": 0.00469
+  },
+  "average_of_4_calendars": {
+    "dev": {
+      "sharpe": 1.1922502005,
+      "cagr": 0.1850054464,
+      "fall": -0.2517465805,
+      "turnover": 5.8811890684,
+      "invested": 0.6572705574
+    },
+    "dev locked": {
+      "sharpe": 1.1737873309,
+      "cagr": 0.1836074913,
+      "fall": -0.25177313,
+      "turnover": 5.7911754047,
+      "invested": 0.6559388296
+    },
+    "old_india": {
+      "sharpe": 1.2631589015,
+      "cagr": 0.2010597071,
+      "fall": -0.3307684202,
+      "turnover": 5.2032205501,
+      "invested": 0.6022196548
+    },
+    "old_india locked": {
+      "sharpe": 1.2680600905,
+      "cagr": 0.2017237424,
+      "fall": -0.3336113554,
+      "turnover": 5.1994401577,
+      "invested": 0.6020887708
+    }
+  }
+}

@@ -37,7 +37,8 @@ from IPython.display import display
 from kit.data import load, check, fix_split, load_nse_pit, top_liquid
 from kit.engine import Costs
 from kit.exam import Exam, pretty
-from kit.risk import Momentum, Monthly, RiskManaged, today, upgraded
+from kit.risk import Momentum, Monthly, RiskManaged, today
+from kit.risk2 import version2, votes
 from kit.strategies import BuyAndHold, EqualWeight, Trend, TSMomentum
 from kit import plots
 pd.set_option("display.width", 200); pd.set_option("display.max_colwidth", 120)
@@ -71,7 +72,7 @@ after peeking would show.
 **How the winner is picked:** of the rules that beat buy-and-hold on both yearly return and Sharpe in the first 70% of
 the dates, take the best return per unit of worst fall. If none does, take the highest Sharpe, which may be buy-and-hold."""),
         code("""RULES = {
-    "Upgraded momentum":        lambda: upgraded(TOP),
+    "Upgraded momentum":        lambda: version2(TOP),
     "Plain momentum":           lambda: Momentum(TOP),
     "Own-trend momentum + brakes": lambda: RiskManaged(TSMomentum(252, 21), name="Own-trend momentum + brakes"),
     "Trend":                    lambda: Monthly(Trend(200)),
@@ -101,7 +102,11 @@ print("chosen:", CHOSEN)
 hold = ex.holdout(make(CHOSEN))
 display(pretty(hold[["cagr", "sharpe", "max_drawdown", "calmar", "avg_exposure", "cost_drag_per_year"]]))"""),
         md("""# 2. Decision
-Three brakes watch the market every week and **the strictest one decides**:
+**Which shares?** Four ways of measuring momentum each pick their own list with a quarter of the money, so no single
+formula decides: a steady rise, own strength (the market's part removed), nearness to the one-year high, and four look-backs
+(3, 6, 9 and 12 months). A share chosen by all four gets the most.
+
+**How much?** Three brakes watch the market every week and **the strictest one decides**:
 
 | Brake | Fires when |
 |---|---|
@@ -128,9 +133,10 @@ for fig in (plots.equity(shown), plots.drawdowns(shown), plots.invested(strategy
     print(f"Every decision during our worst fall ({peak.date()} to {worst.date()}, {dd.min():.1%}):")
     display(log.loc[peak:worst, ["action", "invested", "reason"]].head(15).style.format({"invested": "{:.0%}"}))"""),
         md("## 3b. What do we hold after the last decision, and why?"),
-        code("""table, score = today(p, full, TOP)
+        code("""table, score = votes(p, full, strategy) if CHOSEN == "Upgraded momentum" else today(p, full, TOP)
+rank = today(p, full, TOP)[1]
 display(table.head(20).style.format({"weight": "{:.1%}", "rank": "{:.0f}", "return_6m": "{:+.0%}", "return_12m": "{:+.0%}", "swing": "{:.0%}"}))
-fig = plots.best_worst(p.close.loc[:full.weights.index[-1]], score); display(fig); plt.close(fig)"""),
+fig = plots.best_worst(p.close.loc[:full.weights.index[-1]], rank); display(fig); plt.close(fig)"""),
         md("## 3c. The answer in five lines (written by the code, not by hand)"),
         code("""d, hh, bd, bhh = dev.loc[CHOSEN], hold.loc[CHOSEN], dev.loc["Buy and hold"], hold.loc["Buy and hold"]
 print(f"1. Chosen by the written rule: {CHOSEN}, out of {len(RULES)}.")
@@ -145,7 +151,8 @@ print("Beat buy-and-hold on return in the holdout:", "YES" if hh.cagr > bhh.cagr
 - Being partly in cash means trailing the market in strong, calm rises.
 - One holdout is one draw of history.
 
-*Evidence for the upgrade on data it had never seen: `final/risk_exam.json`. Tests: `tests/test_risk.py`, `tests/test_kit.py`.*"""),
+*Evidence on data the rules had never seen: `final/risk_exam.json` (brakes) and `final/exam25.json` (four rankings).
+Tests: `tests/test_risk.py`, `tests/test_risk2.py`, `tests/test_kit.py`.*"""),
     ]
 
 

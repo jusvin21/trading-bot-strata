@@ -373,3 +373,17 @@ The Day 5–6 bot **lost 2.8%** on the locked year (Dec 2025 – Nov 2026) **whi
 - **Bias:** both exam sets miss most dead companies. NSE designed its score with data from 2005 on, so only 1998-2004 is fully outside that.
 - **`make_notebook_v2.py`** builds the event notebook (research -> decision -> explanation) for any price file.
 - **Tests:** `tests/test_risk.py` has 15 tests; with `tests/test_kit.py`, 36 pass. The live paper books are unchanged.
+
+## Day 25 (23 Dec 2026): the improvement loop, version 2 (built in the cloud)
+
+- **Correction to Day 24:** the 24.3% a year for 2015 - Oct 2021 was partly a lucky calendar. Moving "month-end" by 6, 11 or 17 trading days gives 20.4%, 13.1% and 16.1% (average 18.5%, plain momentum 17.9%). The smaller worst fall holds on every calendar (`final/calendars.json`). From now on every result is the average of 4 calendars.
+- **Loop 1** (`step25_loop.py`, plan `3cf533c90972`): 15 single changes to brakes, ranking, timing, sizing and exits, each in 3 markets x 4 calendars, 32 settings in all. Marks: Sharpe +0.03, better in 9 of 12 runs, no deeper fall, neighbours also help. **None passed.** Worst idea: selling weak holdings every week (Sharpe -0.20).
+- **Loop 2** (`step25_loop2.py`, plan `12b8bf1f0780`): let calculations vote. "Four rankings vote" passed narrowly (Sharpe +0.033, 9 of 12). Three other votes did not.
+- **Exam, new markets** (`step25_exam.py`, plan `1250dbdf1893`, registered before loop 1 ended): US 2001-2020 Sharpe 0.60 -> 0.65, worst fall -32% -> -30%, return 8.6% -> 9.1%. China 2001-2026 Sharpe 0.27 -> 0.29, worst fall -47.6% -> -48.3%, return 2.9% -> 3.3%. Better on 8 of 8 calendars. Verdict by the written rule: it becomes **version 2** (`kit/risk2.py`, `version2()`).
+- **US data error, disclosed:** the first US run used a file with impossible prices for CHK, HNZ and SGP. The verdict on version 2 was the same, but on that file version 1's Sharpe was below plain momentum's. Both runs are kept in `final/exam25.json`; "us corrected" is the one quoted.
+- **Bug found after the exam, disclosed:** one ranking accepted shares listed less than a year ago. Fixed and tested; every market was re-run and moved by 0.014 Sharpe or less (`final/fixcheck_*.json`).
+- **Not proven:** more profit than buy-and-hold. Version 2 trails it in the US (9.1% vs 11.0%), China (3.3% vs 4.9%) and London (8.1% vs 10.8%), and leads only in India.
+- **Locked shares** (`step25_locked.py`): treating limit-locked days as no fill changes the worst fall by 0.3 points or less.
+- **NSE surveillance** (`final/asm_long_term_2026-12-23.csv`): 16 of version 2's 28 current picks, about half its money, are on NSE's long-term ASM list; STLTECH, MOREPENLAB, TBZ and RAYMOND are in stage IV (100% margin, gross settlement, 5% band). No past lists are saved, so a rule for this cannot be tested yet.
+- **Stop:** US and China are now used up as well. No further tuning on any of the five data sets. The live paper books and the Nov 2021 - Nov 2026 rule are unchanged; for today's picks only holdings and brakes were read, not returns.
+- **Tests:** `tests/test_risk2.py`, 18 pass. `make_notebook_v2.py` and both demo notebooks now use version 2.

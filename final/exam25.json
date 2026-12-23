@@ -1,0 +1,726 @@
+{
+  "plan_hash": "1250dbdf1893",
+  "us": {
+    "average": {
+      "winner": {
+        "sharpe": 0.7189756764,
+        "cagr": 0.1049702783,
+        "fall": -0.2946840582,
+        "invested": 0.7999301775,
+        "turnover": 7.462382154
+      },
+      "version 1": {
+        "sharpe": 0.6821145072,
+        "cagr": 0.1012016305,
+        "fall": -0.3164264859,
+        "invested": 0.7839162033,
+        "turnover": 7.2413555319
+      },
+      "plain momentum": {
+        "sharpe": 0.7519413132,
+        "cagr": 0.2050547224,
+        "fall": -0.6690713119,
+        "invested": 0.9995202847,
+        "turnover": 7.5446749484
+      },
+      "equal weight": {
+        "sharpe": 0.5605784564,
+        "cagr": 0.105261335,
+        "fall": -0.5847507723,
+        "invested": 0.9997356762,
+        "turnover": 1.3913996877
+      },
+      "buy and hold": {
+        "sharpe": 0.7160389541,
+        "cagr": 0.4284550743,
+        "fall": -0.9992964652,
+        "invested": 0.9997979798,
+        "turnover": 2.155e-07
+      }
+    },
+    "runs": [
+      {
+        "rule": "winner",
+        "calendar": 0,
+        "sharpe": 0.7169405626,
+        "cagr": 0.1042927432,
+        "fall": -0.2916160286,
+        "invested": 0.7967491869,
+        "turnover": 7.5380184032
+      },
+      {
+        "rule": "winner",
+        "calendar": 6,
+        "sharpe": 0.7093460854,
+        "cagr": 0.1019745119,
+        "fall": -0.2832660226,
+        "invested": 0.7965254171,
+        "turnover": 7.4692203716
+      },
+      {
+        "rule": "winner",
+        "calendar": 11,
+        "sharpe": 0.6971563917,
+        "cagr": 0.1017990106,
+        "fall": -0.312844111,
+        "invested": 0.801515323,
+        "turnover": 7.3478661134
+      },
+      {
+        "rule": "winner",
+        "calendar": 17,
+        "sharpe": 0.7524596658,
+        "cagr": 0.1118148475,
+        "fall": -0.2910100707,
+        "invested": 0.8049307832,
+        "turnover": 7.4944237277
+      },
+      {
+        "rule": "version 1",
+        "calendar": 0,
+        "sharpe": 0.6990771797,
+        "cagr": 0.1043534251,
+        "fall": -0.3229510573,
+        "invested": 0.7860477477,
+        "turnover": 7.3083976369
+      },
+      {
+        "rule": "version 1",
+        "calendar": 6,
+        "sharpe": 0.6616001765,
+        "cagr": 0.0962618643,
+        "fall": -0.2972692898,
+        "invested": 0.7778326166,
+        "turnover": 7.4197532948
+      },
+      {
+        "rule": "version 1",
+        "calendar": 11,
+        "sharpe": 0.6503940511,
+        "cagr": 0.0953692903,
+        "fall": -0.3319460622,
+        "invested": 0.7805364534,
+        "turnover": 6.9812881277
+      },
+      {
+        "rule": "version 1",
+        "calendar": 17,
+        "sharpe": 0.7173866216,
+        "cagr": 0.1088219421,
+        "fall": -0.3135395343,
+        "invested": 0.7912479955,
+        "turnover": 7.2559830681
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 0,
+        "sharpe": 0.7494623433,
+        "cagr": 0.2054410548,
+        "fall": -0.6662763975,
+        "invested": 0.9995554135,
+        "turnover": 7.5693488285
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 6,
+        "sharpe": 0.7108702587,
+        "cagr": 0.1913413876,
+        "fall": -0.6841433874,
+        "invested": 0.9995410075,
+        "turnover": 7.6773595549
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 11,
+        "sharpe": 0.7657754125,
+        "cagr": 0.2102069808,
+        "fall": -0.6693588431,
+        "invested": 0.9995457299,
+        "turnover": 7.5130033484
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 17,
+        "sharpe": 0.7816572382,
+        "cagr": 0.2132294665,
+        "fall": -0.6565066194,
+        "invested": 0.9994389877,
+        "turnover": 7.4189880619
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 0,
+        "sharpe": 0.5563787997,
+        "cagr": 0.1040121841,
+        "fall": -0.5903150345,
+        "invested": 0.9997260996,
+        "turnover": 1.3841319234
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 6,
+        "sharpe": 0.5702603031,
+        "cagr": 0.1079381543,
+        "fall": -0.5776921496,
+        "invested": 0.9997334667,
+        "turnover": 1.3934044393
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 11,
+        "sharpe": 0.5518072476,
+        "cagr": 0.1030973897,
+        "fall": -0.588855227,
+        "invested": 0.9997498092,
+        "turnover": 1.3875514223
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 17,
+        "sharpe": 0.5638674753,
+        "cagr": 0.1059976118,
+        "fall": -0.582140678,
+        "invested": 0.9997333294,
+        "turnover": 1.4005109659
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 0,
+        "sharpe": 0.7159489803,
+        "cagr": 0.4272561101,
+        "fall": -0.9992988709,
+        "invested": 0.9997979798,
+        "turnover": 2.06e-07
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 6,
+        "sharpe": 0.7185767409,
+        "cagr": 0.4325214399,
+        "fall": -0.9992955634,
+        "invested": 0.9997979798,
+        "turnover": 2.163e-07
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 11,
+        "sharpe": 0.7132213766,
+        "cagr": 0.4241809019,
+        "fall": -0.9992954182,
+        "invested": 0.9997979798,
+        "turnover": 2.312e-07
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 17,
+        "sharpe": 0.7164087187,
+        "cagr": 0.4298618453,
+        "fall": -0.9992960082,
+        "invested": 0.9997979798,
+        "turnover": 2.083e-07
+      }
+    ],
+    "version 1 vs plain": {
+      "sharpe_diff_90": [
+        -0.541,
+        -0.183,
+        0.206
+      ],
+      "sharpe_better": 0.212
+    },
+    "winner vs version 1": {
+      "sharpe_diff_90": [
+        0.022,
+        0.086,
+        0.15
+      ],
+      "sharpe_better": 0.985
+    }
+  },
+  "china": {
+    "average": {
+      "winner": {
+        "sharpe": 0.2919387381,
+        "cagr": 0.0330659709,
+        "fall": -0.4830550381,
+        "invested": 0.5210514656,
+        "turnover": 5.165613592
+      },
+      "version 1": {
+        "sharpe": 0.2652107617,
+        "cagr": 0.0288889742,
+        "fall": -0.4764297494,
+        "invested": 0.4996042255,
+        "turnover": 4.720133099
+      },
+      "plain momentum": {
+        "sharpe": 0.0487196279,
+        "cagr": -0.0268416704,
+        "fall": -0.8980854492,
+        "invested": 0.9670525354,
+        "turnover": 7.3296158768
+      },
+      "equal weight": {
+        "sharpe": 0.1019907457,
+        "cagr": -0.0109768819,
+        "fall": -0.7861018189,
+        "invested": 0.998931597,
+        "turnover": 3.5345576715
+      },
+      "buy and hold": {
+        "sharpe": 0.3183081229,
+        "cagr": 0.0486838333,
+        "fall": -0.7020115401,
+        "invested": 0.9747177587,
+        "turnover": 0.0192227174
+      }
+    },
+    "runs": [
+      {
+        "rule": "winner",
+        "calendar": 0,
+        "sharpe": 0.323564507,
+        "cagr": 0.0380011437,
+        "fall": -0.4795615701,
+        "invested": 0.5178180925,
+        "turnover": 5.1311803726
+      },
+      {
+        "rule": "winner",
+        "calendar": 6,
+        "sharpe": 0.3107900604,
+        "cagr": 0.0358760095,
+        "fall": -0.4586317774,
+        "invested": 0.5302026723,
+        "turnover": 5.1300426363
+      },
+      {
+        "rule": "winner",
+        "calendar": 11,
+        "sharpe": 0.2882903232,
+        "cagr": 0.0325715804,
+        "fall": -0.4708421211,
+        "invested": 0.5023086884,
+        "turnover": 5.2490473406
+      },
+      {
+        "rule": "winner",
+        "calendar": 17,
+        "sharpe": 0.2451100617,
+        "cagr": 0.02581515,
+        "fall": -0.5231846839,
+        "invested": 0.5338764094,
+        "turnover": 5.1521840185
+      },
+      {
+        "rule": "version 1",
+        "calendar": 0,
+        "sharpe": 0.2902339544,
+        "cagr": 0.0329045841,
+        "fall": -0.4817757461,
+        "invested": 0.4962374281,
+        "turnover": 4.6745666246
+      },
+      {
+        "rule": "version 1",
+        "calendar": 6,
+        "sharpe": 0.2986861156,
+        "cagr": 0.0339728374,
+        "fall": -0.4788907887,
+        "invested": 0.5231268579,
+        "turnover": 4.7676917459
+      },
+      {
+        "rule": "version 1",
+        "calendar": 11,
+        "sharpe": 0.2368833709,
+        "cagr": 0.0244745893,
+        "fall": -0.4443386795,
+        "invested": 0.4713468076,
+        "turnover": 4.7892462449
+      },
+      {
+        "rule": "version 1",
+        "calendar": 17,
+        "sharpe": 0.235039606,
+        "cagr": 0.0242038859,
+        "fall": -0.5007137832,
+        "invested": 0.5077058083,
+        "turnover": 4.6490277804
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 0,
+        "sharpe": 0.061786198,
+        "cagr": -0.0241540828,
+        "fall": -0.8949356458,
+        "invested": 0.9701015911,
+        "turnover": 7.3075852841
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 6,
+        "sharpe": 0.0212534656,
+        "cagr": -0.0325481938,
+        "fall": -0.8952979631,
+        "invested": 0.9676932654,
+        "turnover": 7.3089817741
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 11,
+        "sharpe": 0.0542807428,
+        "cagr": -0.0256952561,
+        "fall": -0.9027156141,
+        "invested": 0.9617319997,
+        "turnover": 7.3571869521
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 17,
+        "sharpe": 0.0575581054,
+        "cagr": -0.0249691491,
+        "fall": -0.8993925739,
+        "invested": 0.9686832852,
+        "turnover": 7.3447094971
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 0,
+        "sharpe": 0.0954346709,
+        "cagr": -0.0131100932,
+        "fall": -0.7944872972,
+        "invested": 0.9990067087,
+        "turnover": 3.5587469618
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 6,
+        "sharpe": 0.0975358194,
+        "cagr": -0.0119841866,
+        "fall": -0.7840489948,
+        "invested": 0.9989205282,
+        "turnover": 3.5608346479
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 11,
+        "sharpe": 0.1099656755,
+        "cagr": -0.0086974375,
+        "fall": -0.7733042051,
+        "invested": 0.9988367071,
+        "turnover": 3.5377513325
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 17,
+        "sharpe": 0.1050268171,
+        "cagr": -0.0101158104,
+        "fall": -0.7925667786,
+        "invested": 0.9989624438,
+        "turnover": 3.4808977437
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 0,
+        "sharpe": 0.3087404519,
+        "cagr": 0.0465263464,
+        "fall": -0.7115842124,
+        "invested": 0.9908572692,
+        "turnover": 0.0200040053
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 6,
+        "sharpe": 0.3173425807,
+        "cagr": 0.0484582853,
+        "fall": -0.7015500875,
+        "invested": 0.9764204437,
+        "turnover": 0.0189145791
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 11,
+        "sharpe": 0.3169105483,
+        "cagr": 0.0480051455,
+        "fall": -0.6932344333,
+        "invested": 0.9582334645,
+        "turnover": 0.019375157
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 17,
+        "sharpe": 0.3302389107,
+        "cagr": 0.0517455561,
+        "fall": -0.701677427,
+        "invested": 0.9733598576,
+        "turnover": 0.0185971282
+      }
+    ],
+    "version 1 vs plain": {
+      "sharpe_diff_90": [
+        0.051,
+        0.218,
+        0.378
+      ],
+      "sharpe_better": 0.991
+    },
+    "winner vs version 1": {
+      "sharpe_diff_90": [
+        -0.021,
+        0.023,
+        0.07
+      ],
+      "sharpe_better": 0.799
+    }
+  },
+  "us corrected": {
+    "average": {
+      "winner": {
+        "sharpe": 0.645093576,
+        "cagr": 0.0909971849,
+        "fall": -0.3010232672,
+        "invested": 0.8015528914,
+        "turnover": 7.4251207755
+      },
+      "version 1": {
+        "sharpe": 0.604247838,
+        "cagr": 0.0860127886,
+        "fall": -0.3232783906,
+        "invested": 0.7845925235,
+        "turnover": 7.2105684605
+      },
+      "plain momentum": {
+        "sharpe": 0.5568012568,
+        "cagr": 0.1315398236,
+        "fall": -0.6792876415,
+        "invested": 0.9995219831,
+        "turnover": 7.7629050038
+      },
+      "equal weight": {
+        "sharpe": 0.5475653681,
+        "cagr": 0.1020640072,
+        "fall": -0.5865561358,
+        "invested": 0.9997416147,
+        "turnover": 1.3889459092
+      },
+      "buy and hold": {
+        "sharpe": 0.6114172061,
+        "cagr": 0.1095811056,
+        "fall": -0.5351813276,
+        "invested": 0.9997979798,
+        "turnover": 0.0176516305
+      }
+    },
+    "runs": [
+      {
+        "rule": "winner",
+        "calendar": 0,
+        "sharpe": 0.6198353717,
+        "cagr": 0.0867955453,
+        "fall": -0.3138465004,
+        "invested": 0.7963674541,
+        "turnover": 7.5279957112
+      },
+      {
+        "rule": "winner",
+        "calendar": 6,
+        "sharpe": 0.6421180962,
+        "cagr": 0.0902155722,
+        "fall": -0.2865331442,
+        "invested": 0.8004417803,
+        "turnover": 7.4441862021
+      },
+      {
+        "rule": "winner",
+        "calendar": 11,
+        "sharpe": 0.6176011876,
+        "cagr": 0.0865794127,
+        "fall": -0.3140558613,
+        "invested": 0.8025682003,
+        "turnover": 7.318918332
+      },
+      {
+        "rule": "winner",
+        "calendar": 17,
+        "sharpe": 0.7008196487,
+        "cagr": 0.1003982094,
+        "fall": -0.2896575627,
+        "invested": 0.8068341307,
+        "turnover": 7.4093828566
+      },
+      {
+        "rule": "version 1",
+        "calendar": 0,
+        "sharpe": 0.608425232,
+        "cagr": 0.0867157495,
+        "fall": -0.3348570954,
+        "invested": 0.7831622691,
+        "turnover": 7.2336343211
+      },
+      {
+        "rule": "version 1",
+        "calendar": 6,
+        "sharpe": 0.5585830935,
+        "cagr": 0.0781147098,
+        "fall": -0.2990571206,
+        "invested": 0.7820811959,
+        "turnover": 7.4668424365
+      },
+      {
+        "rule": "version 1",
+        "calendar": 11,
+        "sharpe": 0.5915107104,
+        "cagr": 0.0834394517,
+        "fall": -0.3391318715,
+        "invested": 0.7810677827,
+        "turnover": 6.9504599323
+      },
+      {
+        "rule": "version 1",
+        "calendar": 17,
+        "sharpe": 0.658472316,
+        "cagr": 0.0957812435,
+        "fall": -0.320067475,
+        "invested": 0.7920588462,
+        "turnover": 7.191337152
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 0,
+        "sharpe": 0.5558773803,
+        "cagr": 0.1316843276,
+        "fall": -0.6802137572,
+        "invested": 0.9995563328,
+        "turnover": 7.7704729202
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 6,
+        "sharpe": 0.5213131342,
+        "cagr": 0.1200462713,
+        "fall": -0.6941795824,
+        "invested": 0.9995433818,
+        "turnover": 7.9285195863
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 11,
+        "sharpe": 0.5673839508,
+        "cagr": 0.1350839283,
+        "fall": -0.6748604354,
+        "invested": 0.9995494945,
+        "turnover": 7.7344623165
+      },
+      {
+        "rule": "plain momentum",
+        "calendar": 17,
+        "sharpe": 0.5826305621,
+        "cagr": 0.1393447672,
+        "fall": -0.6678967911,
+        "invested": 0.9994387231,
+        "turnover": 7.6181651922
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 0,
+        "sharpe": 0.5444590231,
+        "cagr": 0.1011014398,
+        "fall": -0.5921186727,
+        "invested": 0.9997419218,
+        "turnover": 1.381639038
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 6,
+        "sharpe": 0.5561038169,
+        "cagr": 0.1044360564,
+        "fall": -0.5798924125,
+        "invested": 0.9997376705,
+        "turnover": 1.3911525786
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 11,
+        "sharpe": 0.5383207511,
+        "cagr": 0.0998004467,
+        "fall": -0.5905726632,
+        "invested": 0.9997518423,
+        "turnover": 1.3856401432
+      },
+      {
+        "rule": "equal weight",
+        "calendar": 17,
+        "sharpe": 0.5513778812,
+        "cagr": 0.1029180859,
+        "fall": -0.5836407948,
+        "invested": 0.9997350242,
+        "turnover": 1.397351877
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 0,
+        "sharpe": 0.6056449445,
+        "cagr": 0.1091561243,
+        "fall": -0.5419566679,
+        "invested": 0.9997979798,
+        "turnover": 0.0173237777
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 6,
+        "sharpe": 0.6182840521,
+        "cagr": 0.1113365695,
+        "fall": -0.5349662598,
+        "invested": 0.9997979798,
+        "turnover": 0.0172498686
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 11,
+        "sharpe": 0.6131975544,
+        "cagr": 0.1096713885,
+        "fall": -0.5331799499,
+        "invested": 0.9997979798,
+        "turnover": 0.0179783276
+      },
+      {
+        "rule": "buy and hold",
+        "calendar": 17,
+        "sharpe": 0.6085422735,
+        "cagr": 0.10816034,
+        "fall": -0.5306224329,
+        "invested": 0.9997979798,
+        "turnover": 0.018054548
+      }
+    ],
+    "version 1 vs plain": {
+      "sharpe_diff_90": [
+        -0.143,
+        0.051,
+        0.23
+      ],
+      "sharpe_better": 0.664
+    },
+    "winner vs version 1": {
+      "sharpe_diff_90": [
+        -0.0,
+        0.037,
+        0.078
+      ],
+      "sharpe_better": 0.947
+    }
+  },
+  "note": "The first luck estimates for China mixed days of the four calendars; they were recomputed with the days lined up. 'us' is the first run, on a file with impossible prices for CHK, HNZ and SGP; its luck estimates have the same day mix. 'us corrected' is the one to quote.",
+  "A": {
+    "us": true,
+    "china": true,
+    "us corrected": true
+  },
+  "B": {
+    "us": false,
+    "china": true,
+    "us corrected": true
+  },
+  "verdict": "the winner becomes version 2"
+}

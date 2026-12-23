@@ -1,0 +1,22 @@
+{
+  "hash": "12b8bf1f0780",
+  "plan": {
+    "why": "Loop 1's single changes were each too small or too unstable to keep. Averaging several reasonable answers needs no choice between them, so there is less luck to pick up.",
+    "ideas": {
+      "four rankings vote": "{'committee': [{}, {'residual': True}, {'near_high': True}, {'looks': (63, 126, 189, 252)}]}",
+      "four rankings, one per week": "{'committee': [{}, {'residual': True}, {'near_high': True}, {'looks': (63, 126, 189, 252)}], 'sleeves': 4}",
+      "brakes with three memories": "{'votes': True}",
+      "both votes": "{'committee': [{}, {'residual': True}, {'near_high': True}, {'looks': (63, 126, 189, 252)}], 'votes': True}"
+    },
+    "rankings": [
+      "version 1's NSE score",
+      "the same with the market's part removed",
+      "the same plus nearness to the one-year high",
+      "the same with looks of 3, 6, 9 and 12 months"
+    ],
+    "marks": "exactly loop 1's: gain in Sharpe >= +0.03, return not lower, 9 of 12 runs better, no market's worst fall deeper by more than 2 points. Highest gain among those that qualify wins.",
+    "stop": "one round. If nothing qualifies, version 1 stays and the search ends on this data."
+  },
+  "after": "loop 1 (final/loop_log.json)",
+  "registered_at": "2026-12-23T02:11:47+00:00"
+}

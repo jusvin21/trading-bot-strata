@@ -1,0 +1,386 @@
+[
+ {
+  "market": "dev",
+  "rule": "version 2",
+  "calendar": 0,
+  "cagr": 0.2509788867,
+  "fall": -0.202439534,
+  "sharpe": 1.5213122027
+ },
+ {
+  "market": "dev",
+  "rule": "version 2",
+  "calendar": 6,
+  "cagr": 0.2145126169,
+  "fall": -0.2367172086,
+  "sharpe": 1.3426326407
+ },
+ {
+  "market": "dev",
+  "rule": "version 2",
+  "calendar": 11,
+  "cagr": 0.1583762833,
+  "fall": -0.275015393,
+  "sharpe": 1.0668571956
+ },
+ {
+  "market": "dev",
+  "rule": "version 2",
+  "calendar": 17,
+  "cagr": 0.1771983052,
+  "fall": -0.2215396722,
+  "sharpe": 1.139364548
+ },
+ {
+  "market": "dev",
+  "rule": "version 1",
+  "calendar": 0,
+  "cagr": 0.2430951379,
+  "fall": -0.2103826498,
+  "sharpe": 1.4816973858
+ },
+ {
+  "market": "dev",
+  "rule": "version 1",
+  "calendar": 6,
+  "cagr": 0.2042835101,
+  "fall": -0.2592347199,
+  "sharpe": 1.3145471493
+ },
+ {
+  "market": "dev",
+  "rule": "version 1",
+  "calendar": 11,
+  "cagr": 0.1311614449,
+  "fall": -0.2886914856,
+  "sharpe": 0.9112675612
+ },
+ {
+  "market": "dev",
+  "rule": "version 1",
+  "calendar": 17,
+  "cagr": 0.1614816925,
+  "fall": -0.2486774669,
+  "sharpe": 1.0614887057
+ },
+ {
+  "market": "dev",
+  "rule": "plain momentum",
+  "calendar": 0,
+  "cagr": 0.1861604469,
+  "fall": -0.4546912333,
+  "sharpe": 0.840302653
+ },
+ {
+  "market": "dev",
+  "rule": "plain momentum",
+  "calendar": 6,
+  "cagr": 0.1918951003,
+  "fall": -0.4231486546,
+  "sharpe": 0.8719683314
+ },
+ {
+  "market": "dev",
+  "rule": "plain momentum",
+  "calendar": 11,
+  "cagr": 0.1730906473,
+  "fall": -0.4202533192,
+  "sharpe": 0.8081333978
+ },
+ {
+  "market": "dev",
+  "rule": "plain momentum",
+  "calendar": 17,
+  "cagr": 0.1628974238,
+  "fall": -0.445396413,
+  "sharpe": 0.7592835513
+ },
+ {
+  "market": "dev",
+  "rule": "buy and hold",
+  "calendar": 0,
+  "cagr": 0.1016258659,
+  "fall": -0.4747208981,
+  "sharpe": 0.7081165452
+ },
+ {
+  "market": "dev",
+  "rule": "buy and hold",
+  "calendar": 6,
+  "cagr": 0.1052456283,
+  "fall": -0.4747208981,
+  "sharpe": 0.7309221577
+ },
+ {
+  "market": "dev",
+  "rule": "buy and hold",
+  "calendar": 11,
+  "cagr": 0.1103331164,
+  "fall": -0.4747208981,
+  "sharpe": 0.7624093626
+ },
+ {
+  "market": "dev",
+  "rule": "buy and hold",
+  "calendar": 17,
+  "cagr": 0.1063387413,
+  "fall": -0.4747208981,
+  "sharpe": 0.7392937519
+ },
+ {
+  "market": "old_india",
+  "rule": "version 2",
+  "calendar": 0,
+  "cagr": 0.2049671753,
+  "fall": -0.3381359939,
+  "sharpe": 1.2823174812
+ },
+ {
+  "market": "old_india",
+  "rule": "version 2",
+  "calendar": 6,
+  "cagr": 0.2091391875,
+  "fall": -0.3271131263,
+  "sharpe": 1.3003165838
+ },
+ {
+  "market": "old_india",
+  "rule": "version 2",
+  "calendar": 11,
+  "cagr": 0.2021277288,
+  "fall": -0.3296041665,
+  "sharpe": 1.2791599139
+ },
+ {
+  "market": "old_india",
+  "rule": "version 2",
+  "calendar": 17,
+  "cagr": 0.2073329794,
+  "fall": -0.3272308872,
+  "sharpe": 1.2933957585
+ },
+ {
+  "market": "old_india",
+  "rule": "version 1",
+  "calendar": 0,
+  "cagr": 0.1992589904,
+  "fall": -0.3346486673,
+  "sharpe": 1.2493067009
+ },
+ {
+  "market": "old_india",
+  "rule": "version 1",
+  "calendar": 6,
+  "cagr": 0.2088029065,
+  "fall": -0.3269014809,
+  "sharpe": 1.3010822565
+ },
+ {
+  "market": "old_india",
+  "rule": "version 1",
+  "calendar": 11,
+  "cagr": 0.1965629406,
+  "fall": -0.3363366596,
+  "sharpe": 1.252467476
+ },
+ {
+  "market": "old_india",
+  "rule": "version 1",
+  "calendar": 17,
+  "cagr": 0.199613991,
+  "fall": -0.3251868731,
+  "sharpe": 1.2497791725
+ },
+ {
+  "market": "old_india",
+  "rule": "plain momentum",
+  "calendar": 0,
+  "cagr": 0.1925199854,
+  "fall": -0.7912068695,
+  "sharpe": 0.7222136578
+ },
+ {
+  "market": "old_india",
+  "rule": "plain momentum",
+  "calendar": 6,
+  "cagr": 0.2220454173,
+  "fall": -0.7633524338,
+  "sharpe": 0.8028222618
+ },
+ {
+  "market": "old_india",
+  "rule": "plain momentum",
+  "calendar": 11,
+  "cagr": 0.206599468,
+  "fall": -0.7844372454,
+  "sharpe": 0.7583293945
+ },
+ {
+  "market": "old_india",
+  "rule": "plain momentum",
+  "calendar": 17,
+  "cagr": 0.2110025281,
+  "fall": -0.7792299435,
+  "sharpe": 0.7724055984
+ },
+ {
+  "market": "old_india",
+  "rule": "buy and hold",
+  "calendar": 0,
+  "cagr": 0.1620922559,
+  "fall": -0.7923996324,
+  "sharpe": 0.6935538671
+ },
+ {
+  "market": "old_india",
+  "rule": "buy and hold",
+  "calendar": 6,
+  "cagr": 0.1776962397,
+  "fall": -0.7942905414,
+  "sharpe": 0.7373117714
+ },
+ {
+  "market": "old_india",
+  "rule": "buy and hold",
+  "calendar": 11,
+  "cagr": 0.1758240744,
+  "fall": -0.7874624703,
+  "sharpe": 0.7376228658
+ },
+ {
+  "market": "old_india",
+  "rule": "buy and hold",
+  "calendar": 17,
+  "cagr": 0.1765567652,
+  "fall": -0.790581911,
+  "sharpe": 0.7359165904
+ },
+ {
+  "market": "london",
+  "rule": "version 2",
+  "calendar": 0,
+  "cagr": 0.0774289781,
+  "fall": -0.2324022863,
+  "sharpe": 0.6808058945
+ },
+ {
+  "market": "london",
+  "rule": "version 2",
+  "calendar": 6,
+  "cagr": 0.0789001763,
+  "fall": -0.2598777514,
+  "sharpe": 0.6869936723
+ },
+ {
+  "market": "london",
+  "rule": "version 2",
+  "calendar": 11,
+  "cagr": 0.0804137552,
+  "fall": -0.226587196,
+  "sharpe": 0.6931900919
+ },
+ {
+  "market": "london",
+  "rule": "version 2",
+  "calendar": 17,
+  "cagr": 0.0883715059,
+  "fall": -0.220084807,
+  "sharpe": 0.7507843918
+ },
+ {
+  "market": "london",
+  "rule": "version 1",
+  "calendar": 0,
+  "cagr": 0.0749482953,
+  "fall": -0.2399774497,
+  "sharpe": 0.6488128832
+ },
+ {
+  "market": "london",
+  "rule": "version 1",
+  "calendar": 6,
+  "cagr": 0.0856540468,
+  "fall": -0.2645432306,
+  "sharpe": 0.7254369096
+ },
+ {
+  "market": "london",
+  "rule": "version 1",
+  "calendar": 11,
+  "cagr": 0.0850162477,
+  "fall": -0.2280240877,
+  "sharpe": 0.7151350492
+ },
+ {
+  "market": "london",
+  "rule": "version 1",
+  "calendar": 17,
+  "cagr": 0.0869115853,
+  "fall": -0.2064225467,
+  "sharpe": 0.7286759213
+ },
+ {
+  "market": "london",
+  "rule": "plain momentum",
+  "calendar": 0,
+  "cagr": 0.0903247367,
+  "fall": -0.4604997553,
+  "sharpe": 0.5546451721
+ },
+ {
+  "market": "london",
+  "rule": "plain momentum",
+  "calendar": 6,
+  "cagr": 0.0942841701,
+  "fall": -0.5067018437,
+  "sharpe": 0.5718653789
+ },
+ {
+  "market": "london",
+  "rule": "plain momentum",
+  "calendar": 11,
+  "cagr": 0.0893622648,
+  "fall": -0.4431357406,
+  "sharpe": 0.546023092
+ },
+ {
+  "market": "london",
+  "rule": "plain momentum",
+  "calendar": 17,
+  "cagr": 0.0885806387,
+  "fall": -0.4603286686,
+  "sharpe": 0.5465888259
+ },
+ {
+  "market": "london",
+  "rule": "buy and hold",
+  "calendar": 0,
+  "cagr": 0.1053173818,
+  "fall": -0.4573682073,
+  "sharpe": 0.6467190243
+ },
+ {
+  "market": "london",
+  "rule": "buy and hold",
+  "calendar": 6,
+  "cagr": 0.1087526063,
+  "fall": -0.4591578939,
+  "sharpe": 0.6626538281
+ },
+ {
+  "market": "london",
+  "rule": "buy and hold",
+  "calendar": 11,
+  "cagr": 0.1088095725,
+  "fall": -0.4547277863,
+  "sharpe": 0.6639967118
+ },
+ {
+  "market": "london",
+  "rule": "buy and hold",
+  "calendar": 17,
+  "cagr": 0.1077643448,
+  "fall": -0.4549447032,
+  "sharpe": 0.6580517784
+ }
+]

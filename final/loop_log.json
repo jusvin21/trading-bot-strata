@@ -1,0 +1,648 @@
+{
+  "plan_hash": "3cf533c90972",
+  "version_1": {
+    "sharpe": 1.053,
+    "return": 0.1564,
+    "worst_fall": -0.2724,
+    "invested": 0.702,
+    "turnover": 5.35,
+    "by_market": {
+      "dev": {
+        "sharpe": 1.1923,
+        "cagr": 0.185,
+        "fall": -0.2517
+      },
+      "old_india": {
+        "sharpe": 1.2632,
+        "cagr": 0.2011,
+        "fall": -0.3308
+      },
+      "london": {
+        "sharpe": 0.7045,
+        "cagr": 0.0831,
+        "fall": -0.2347
+      }
+    }
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "round": "brakes",
+      "accepted": null,
+      "results": {
+        "average of the brakes": {
+          "gain": -0.03,
+          "wins": 0,
+          "return_change": 0.0343,
+          "worst_change": -0.1361,
+          "neighbours": [],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "False",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.023,
+          "return": 0.1907,
+          "worst_fall": -0.3639,
+          "invested": 0.848,
+          "turnover": 5.64,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.1473,
+              "cagr": 0.2194,
+              "fall": -0.3204
+            },
+            "old_india": {
+              "sharpe": 1.2442,
+              "cagr": 0.2646,
+              "fall": -0.4669
+            },
+            "london": {
+              "sharpe": 0.6787,
+              "cagr": 0.088,
+              "fall": -0.3045
+            }
+          }
+        },
+        "way back in": {
+          "gain": 0.007,
+          "wins": 9,
+          "return_change": 0.0033,
+          "worst_change": -0.0214,
+          "neighbours": [
+            0.001,
+            0.003
+          ],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": true,
+            "no_deeper_fall": "False",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.06,
+          "return": 0.1597,
+          "worst_fall": -0.279,
+          "invested": 0.713,
+          "turnover": 5.53,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.2007,
+              "cagr": 0.1877,
+              "fall": -0.2473
+            },
+            "old_india": {
+              "sharpe": 1.2635,
+              "cagr": 0.2062,
+              "fall": -0.3521
+            },
+            "london": {
+              "sharpe": 0.7165,
+              "cagr": 0.0851,
+              "fall": -0.2374
+            }
+          }
+        },
+        "half-year high": {
+          "gain": 0.007,
+          "wins": 8,
+          "return_change": 0.0043,
+          "worst_change": -0.0326,
+          "neighbours": [
+            0.001,
+            0.003
+          ],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "False",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.06,
+          "return": 0.1607,
+          "worst_fall": -0.286,
+          "invested": 0.718,
+          "turnover": 5.52,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.1862,
+              "cagr": 0.1859,
+              "fall": -0.2498
+            },
+            "old_india": {
+              "sharpe": 1.2682,
+              "cagr": 0.2096,
+              "fall": -0.3634
+            },
+            "london": {
+              "sharpe": 0.7254,
+              "cagr": 0.0866,
+              "fall": -0.245
+            }
+          }
+        },
+        "breadth trend": {
+          "gain": -0.051,
+          "wins": 0,
+          "return_change": -0.0034,
+          "worst_change": -0.0561,
+          "neighbours": [],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "False",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.002,
+          "return": 0.153,
+          "worst_fall": -0.3003,
+          "invested": 0.738,
+          "turnover": 5.44,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.1042,
+              "cagr": 0.1774,
+              "fall": -0.3078
+            },
+            "old_india": {
+              "sharpe": 1.2388,
+              "cagr": 0.2006,
+              "fall": -0.3308
+            },
+            "london": {
+              "sharpe": 0.6644,
+              "cagr": 0.081,
+              "fall": -0.2625
+            }
+          }
+        }
+      }
+    },
+    {
+      "pass": 1,
+      "round": "ranking",
+      "accepted": null,
+      "results": {
+        "market removed": {
+          "gain": 0.017,
+          "wins": 8,
+          "return_change": 0.0011,
+          "worst_change": -0.0333,
+          "neighbours": [],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "False",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.07,
+          "return": 0.1575,
+          "worst_fall": -0.2908,
+          "invested": 0.722,
+          "turnover": 5.61,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.156,
+              "cagr": 0.1755,
+              "fall": -0.2747
+            },
+            "old_india": {
+              "sharpe": 1.3061,
+              "cagr": 0.2104,
+              "fall": -0.3641
+            },
+            "london": {
+              "sharpe": 0.748,
+              "cagr": 0.0865,
+              "fall": -0.2335
+            }
+          }
+        },
+        "four looks": {
+          "gain": -0.006,
+          "wins": 3,
+          "return_change": 0.0013,
+          "worst_change": 0.0003,
+          "neighbours": [],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "True",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.047,
+          "return": 0.1577,
+          "worst_fall": -0.2646,
+          "invested": 0.697,
+          "turnover": 5.74,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.256,
+              "cagr": 0.2021,
+              "fall": -0.231
+            },
+            "old_india": {
+              "sharpe": 1.2441,
+              "cagr": 0.1963,
+              "fall": -0.3284
+            },
+            "london": {
+              "sharpe": 0.6408,
+              "cagr": 0.0748,
+              "fall": -0.2344
+            }
+          }
+        },
+        "smooth climb": {
+          "gain": -0.047,
+          "wins": 3,
+          "return_change": -0.0094,
+          "worst_change": -0.0239,
+          "neighbours": [],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "False",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.006,
+          "return": 0.147,
+          "worst_fall": -0.2925,
+          "invested": 0.719,
+          "turnover": 5.12,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.154,
+              "cagr": 0.1748,
+              "fall": -0.2661
+            },
+            "old_india": {
+              "sharpe": 1.2095,
+              "cagr": 0.1903,
+              "fall": -0.3547
+            },
+            "london": {
+              "sharpe": 0.6542,
+              "cagr": 0.0761,
+              "fall": -0.2568
+            }
+          }
+        },
+        "near the high": {
+          "gain": 0.041,
+          "wins": 7,
+          "return_change": 0.0077,
+          "worst_change": -0.0109,
+          "neighbours": [],
+          "checks": {
+            "better": "True",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "True",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.094,
+          "return": 0.1641,
+          "worst_fall": -0.2646,
+          "invested": 0.713,
+          "turnover": 5.79,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.3574,
+              "cagr": 0.2157,
+              "fall": -0.2278
+            },
+            "old_india": {
+              "sharpe": 1.2747,
+              "cagr": 0.2016,
+              "fall": -0.3204
+            },
+            "london": {
+              "sharpe": 0.6512,
+              "cagr": 0.0749,
+              "fall": -0.2456
+            }
+          }
+        },
+        "no jumpers": {
+          "gain": 0.016,
+          "wins": 6,
+          "return_change": 0.0043,
+          "worst_change": -0.0134,
+          "neighbours": [
+            -0.025,
+            -0.014
+          ],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "True",
+            "neighbours_help": false
+          },
+          "accept": false,
+          "sharpe": 1.07,
+          "return": 0.1607,
+          "worst_fall": -0.2776,
+          "invested": 0.717,
+          "turnover": 6.36,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.369,
+              "cagr": 0.217,
+              "fall": -0.2521
+            },
+            "old_india": {
+              "sharpe": 1.2474,
+              "cagr": 0.1971,
+              "fall": -0.3325
+            },
+            "london": {
+              "sharpe": 0.593,
+              "cagr": 0.0682,
+              "fall": -0.2481
+            }
+          }
+        }
+      }
+    },
+    {
+      "pass": 1,
+      "round": "timing",
+      "accepted": null,
+      "results": {
+        "four parts": {
+          "gain": -0.039,
+          "wins": 6,
+          "return_change": -0.0077,
+          "worst_change": -0.0096,
+          "neighbours": [
+            -0.026,
+            -0.036
+          ],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "True",
+            "neighbours_help": false
+          },
+          "accept": false,
+          "sharpe": 1.014,
+          "return": 0.1487,
+          "worst_fall": -0.2752,
+          "invested": 0.705,
+          "turnover": 5.57,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.0854,
+              "cagr": 0.164,
+              "fall": -0.2599
+            },
+            "old_india": {
+              "sharpe": 1.2529,
+              "cagr": 0.1994,
+              "fall": -0.3403
+            },
+            "london": {
+              "sharpe": 0.704,
+              "cagr": 0.0826,
+              "fall": -0.2253
+            }
+          }
+        },
+        "score over 4 weeks": {
+          "gain": 0.005,
+          "wins": 8,
+          "return_change": 0.0003,
+          "worst_change": -0.0038,
+          "neighbours": [
+            -0.022,
+            -0.06
+          ],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "True",
+            "neighbours_help": false
+          },
+          "accept": false,
+          "sharpe": 1.059,
+          "return": 0.1567,
+          "worst_fall": -0.2718,
+          "invested": 0.705,
+          "turnover": 5.11,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.188,
+              "cagr": 0.1838,
+              "fall": -0.2516
+            },
+            "old_india": {
+              "sharpe": 1.2533,
+              "cagr": 0.1991,
+              "fall": -0.3346
+            },
+            "london": {
+              "sharpe": 0.7344,
+              "cagr": 0.0872,
+              "fall": -0.2291
+            }
+          }
+        },
+        "30 shares": {
+          "gain": 0.01,
+          "wins": 7,
+          "return_change": -0.001,
+          "worst_change": -0.0112,
+          "neighbours": [
+            0.004,
+            -0.016
+          ],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "True",
+            "neighbours_help": false
+          },
+          "accept": false,
+          "sharpe": 1.063,
+          "return": 0.1554,
+          "worst_fall": -0.277,
+          "invested": 0.723,
+          "turnover": 4.96,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.242,
+              "cagr": 0.1899,
+              "fall": -0.2629
+            },
+            "old_india": {
+              "sharpe": 1.2289,
+              "cagr": 0.1937,
+              "fall": -0.3387
+            },
+            "london": {
+              "sharpe": 0.7181,
+              "cagr": 0.0826,
+              "fall": -0.2294
+            }
+          }
+        }
+      }
+    },
+    {
+      "pass": 1,
+      "round": "sizing and exits",
+      "accepted": null,
+      "results": {
+        "half-year swing sizing": {
+          "gain": -0.016,
+          "wins": 6,
+          "return_change": -0.0024,
+          "worst_change": -0.004,
+          "neighbours": [
+            -0.005,
+            -0.032
+          ],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "True",
+            "neighbours_help": false
+          },
+          "accept": false,
+          "sharpe": 1.037,
+          "return": 0.154,
+          "worst_fall": -0.2744,
+          "invested": 0.701,
+          "turnover": 5.2,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.1351,
+              "cagr": 0.1751,
+              "fall": -0.2557
+            },
+            "old_india": {
+              "sharpe": 1.2764,
+              "cagr": 0.2043,
+              "fall": -0.3301
+            },
+            "london": {
+              "sharpe": 0.6992,
+              "cagr": 0.0825,
+              "fall": -0.2373
+            }
+          }
+        },
+        "spread out": {
+          "gain": 0.008,
+          "wins": 7,
+          "return_change": 0.002,
+          "worst_change": -0.0101,
+          "neighbours": [],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "True",
+            "neighbours_help": true
+          },
+          "accept": false,
+          "sharpe": 1.061,
+          "return": 0.1584,
+          "worst_fall": -0.2754,
+          "invested": 0.709,
+          "turnover": 5.46,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.1666,
+              "cagr": 0.1832,
+              "fall": -0.2619
+            },
+            "old_india": {
+              "sharpe": 1.2793,
+              "cagr": 0.2043,
+              "fall": -0.3283
+            },
+            "london": {
+              "sharpe": 0.7379,
+              "cagr": 0.0875,
+              "fall": -0.236
+            }
+          }
+        },
+        "sell weak holdings": {
+          "gain": -0.195,
+          "wins": 1,
+          "return_change": -0.0484,
+          "worst_change": -0.0338,
+          "neighbours": [
+            -0.226,
+            -0.116
+          ],
+          "checks": {
+            "better": "False",
+            "wins_9_of_12": false,
+            "no_deeper_fall": "False",
+            "neighbours_help": false
+          },
+          "accept": false,
+          "sharpe": 0.858,
+          "return": 0.108,
+          "worst_fall": -0.255,
+          "invested": 0.542,
+          "turnover": 8.52,
+          "by_market": {
+            "dev": {
+              "sharpe": 1.1834,
+              "cagr": 0.1535,
+              "fall": -0.2285
+            },
+            "old_india": {
+              "sharpe": 1.1404,
+              "cagr": 0.1506,
+              "fall": -0.268
+            },
+            "london": {
+              "sharpe": 0.2516,
+              "cagr": 0.0199,
+              "fall": -0.2685
+            }
+          }
+        }
+      }
+    }
+  ],
+  "winner": {
+    "changes": [],
+    "options": {},
+    "sharpe": 1.053,
+    "return": 0.1564,
+    "worst_fall": -0.2724,
+    "invested": 0.702,
+    "turnover": 5.35,
+    "by_market": {
+      "dev": {
+        "sharpe": 1.1923,
+        "cagr": 0.185,
+        "fall": -0.2517
+      },
+      "old_india": {
+        "sharpe": 1.2632,
+        "cagr": 0.2011,
+        "fall": -0.3308
+      },
+      "london": {
+        "sharpe": 0.7045,
+        "cagr": 0.0831,
+        "fall": -0.2347
+      }
+    }
+  },
+  "settings_tried": 32
+}

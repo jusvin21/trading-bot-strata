@@ -1,0 +1,115 @@
+{
+  "hash": "3cf533c90972",
+  "kit/risk2.py": "e3374fa8178b",
+  "plan": {
+    "question": "Can better calculations beat version 1 (kit/risk.py, frozen 23 Dec 2026) and stay stable?",
+    "start_from": "version 1; an accepted change becomes the new starting point",
+    "rounds": {
+      "brakes": {
+        "average of the brakes": [
+          "{'combine': 'mean'}",
+          []
+        ],
+        "way back in": [
+          "{'back_days': 100}",
+          [
+            "{'back_days': 50}",
+            "{'back_days': 150}"
+          ]
+        ],
+        "half-year high": [
+          "{'high_days': 126}",
+          [
+            "{'high_days': 84}",
+            "{'high_days': 189}"
+          ]
+        ],
+        "breadth trend": [
+          "{'breadth': True}",
+          []
+        ]
+      },
+      "ranking": {
+        "market removed": [
+          "{'residual': True}",
+          []
+        ],
+        "four looks": [
+          "{'looks': (63, 126, 189, 252)}",
+          []
+        ],
+        "smooth climb": [
+          "{'smooth': True}",
+          []
+        ],
+        "near the high": [
+          "{'near_high': True}",
+          []
+        ],
+        "no jumpers": [
+          "{'no_jumps': 0.1}",
+          [
+            "{'no_jumps': 0.05}",
+            "{'no_jumps': 0.2}"
+          ]
+        ]
+      },
+      "timing": {
+        "four parts": [
+          "{'sleeves': 4}",
+          [
+            "{'sleeves': 3}",
+            "{'sleeves': 6}"
+          ]
+        ],
+        "score over 4 weeks": [
+          "{'weeks': 4}",
+          [
+            "{'weeks': 3}",
+            "{'weeks': 6}"
+          ]
+        ],
+        "30 shares": [
+          "{'names': 1.5}",
+          [
+            "{'names': 1.25}",
+            "{'names': 2.0}"
+          ]
+        ]
+      },
+      "sizing and exits": {
+        "half-year swing sizing": [
+          "{'size_days': 126}",
+          [
+            "{'size_days': 84}",
+            "{'size_days': 189}"
+          ]
+        ],
+        "spread out": [
+          "{'spread': True}",
+          []
+        ],
+        "sell weak holdings": [
+          "{'exit_days': 100}",
+          [
+            "{'exit_days': 75}",
+            "{'exit_days': 150}"
+          ]
+        ]
+      }
+    },
+    "practice_data": "India 2015 - Oct 2021, India 1998-2013, London 2001-2023. All seen before, so results here are NOT evidence. Each run is repeated with the calendar moved by 0, 6, 11 and 17 trading days.",
+    "better": "average gain in Sharpe over the 12 runs at least +0.03, and the average yearly return not lower",
+    "stable": "Sharpe higher in at least 9 of the 12 runs; the average worst fall of no market deeper by more than 2 points; every neighbouring setting also has a positive average gain",
+    "choice": "one change per round at most: the qualifier with the highest average Sharpe gain",
+    "stop": "stop when a full pass over the four rounds accepts nothing, or after 3 passes",
+    "exam": "the winner meets version 1 once on two markets no rule of this project has touched: the US (top 500 by money traded, Yahoo data via Microsoft Qlib) and China A-shares (top 500, investment_data, includes dead companies). Windows, costs and pass marks are registered in step25_exam.py before any result there exists.",
+    "never": "Nov 2021 - Nov 2026 India is not run. The live paper test is not changed."
+  },
+  "registered_at": "2026-12-23T02:02:55+00:00",
+  "amendment": {
+    "when": "during pass 1, before the 'sizing and exits' round gave any result",
+    "what": "code crash fixed: when every holding was sold as weak, the rule tried to re-pick before month-end. It now waits in cash. No rule, number or mark changed.",
+    "kit/risk2.py": "121f6f4d81fc"
+  }
+}
