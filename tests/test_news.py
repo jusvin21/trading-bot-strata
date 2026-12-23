@@ -36,6 +36,18 @@ def test_parse_and_no_article_text():
     print("PASS read: RSS and Atom parsed, duplicate dropped, newspaper text not stored, filing subject kept")
 
 
+def test_untidy_feed_is_repaired():
+    bad = RSS.replace(b"Market wrap: Nifty", b"Market wrap\x0b: S&P and Nifty")
+    x = news.parse_feed(bad, "Paper", "news")
+    assert len(x) == 5 and x[3]["title"] == "Market wrap: S&P and Nifty ends lower"
+    try:
+        news.parse_feed(RSS[:300], "Paper", "news")             # a cut-off download is still an error
+        raise AssertionError("a cut-off feed was accepted")
+    except news.ET.ParseError:
+        pass
+    print("PASS untidy feed: a bare & and a control character are repaired; a cut-off feed is still refused")
+
+
 def test_strict_tagging():
     x = {i["link"]: i for i in _items()}
     assert x["https://ex.com/a"]["symbols"] == ["LT"]            # by company name
@@ -92,6 +104,7 @@ def test_nse_subject_and_dates():
 if __name__ == "__main__":
     test_nse_subject_and_dates()
     test_parse_and_no_article_text()
+    test_untidy_feed_is_repaired()
     test_strict_tagging()
     test_catalysts()
     test_window_and_movers()

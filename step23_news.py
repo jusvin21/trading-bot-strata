@@ -8,9 +8,12 @@ by itself before the open (around 9:00 AM) to see the night's filings.
 Headlines and links only (no article text). A headline near a move is a clue, not proof.
 Not investment advice.
 """
+import sys
 from datetime import datetime
 
 from bot import news
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")     # Windows logs cannot take the rupee sign otherwise
 
 items = news.tag(news.fetch_all(), news.companies_from_list())
 day = datetime.now(news.IST).date().isoformat()
