@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ai-it-deflation",
+    "industries": ["Information Technology Services"],
+    "kind": "danger",
+    "title": "AI price deflation in IT services",
+    "text": "Clients expect AI to do part of the work. HCLTech expects 3-5% price deflation in AI-disrupted services and said a $100M deal in the old format is now closer to $80M. Revenue is starting to grow without headcount.",
+    "source_title": "Zerodha Daily Brief: Has AI broken the Indian IT model?",
+    "source_url": "https://thedailybrief.zerodha.com/p/has-ai-broken-the-indian-it-model",
+    "date": "2026-05-16"
+  },
+  {
+    "id": "weak-rupee-exporters",
+    "industries": ["Information Technology Services", "Drug Manufacturers - Specialty & Generic"],
+    "kind": "info",
+    "title": "Weak rupee helps exporters' sales over quarters",
+    "text": "A study of 65 quarters of Nifty earnings since 2009 found IT and pharma gain sales when the rupee falls more than 5% in a year, though IT profits lagged sales. Our weekly price data does not show this link, so it works through earnings, slowly.",
+    "source_title": "Business Today: Elara study of 65 quarters of Nifty earnings",
+    "source_url": "https://www.businesstoday.in/markets/stocks/story/rupee-fall-65-quarters-of-nifty-earnings-since-2009-reveal-stocks-to-watch-543329-2026-07-16",
+    "date": "2026-07-16"
+  },
+  {
+    "id": "weak-rupee-importers",
+    "industries": ["Specialty Chemicals", "Household & Personal Products", "Packaged Foods", "Building Materials"],
+    "kind": "info",
+    "title": "Weak rupee raises import costs",
+    "text": "The same 65-quarter study found paints, FMCG and cement are hurt when the rupee falls sharply, because imported inputs cost more and prices cannot rise quickly.",
+    "source_title": "Business Today: Elara study of 65 quarters of Nifty earnings",
+    "source_url": "https://www.businesstoday.in/markets/stocks/story/rupee-fall-65-quarters-of-nifty-earnings-since-2009-reveal-stocks-to-watch-543329-2026-07-16",
+    "date": "2026-07-16"
+  },
+  {
+    "id": "oil-refiners",
+    "industries": ["Oil & Gas Refining & Marketing"],
+    "kind": "info",
+    "title": "Refiners and fuel retailers squeezed by oil spikes",
+    "text": "When Brent jumped 13% on 13 June 2025, BPCL fell 3.7% and HPCL 2.5% while ONGC rose 0.8%. Reliance both refines and produces, so its oil link is small.",
+    "source_title": "Business Standard: OMCs, paint, tyre stocks fall as oil rises 13%",
+    "source_url": "https://www.business-standard.com/amp/markets/news/omcs-paint-tyre-stocks-fall-upstream-oil-mixed-as-oil-price-rise-13-125061300258_1.html",
+    "date": "2025-06-13"
+  }
+]

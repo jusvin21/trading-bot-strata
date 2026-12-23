@@ -1,0 +1,46 @@
+{
+  "hash": "4f7012c8aba4",
+  "registered_at": "2026-12-02T12:55:42+00:00",
+  "panel_long_existed": false,
+  "plan": {
+    "name": "Final backtest: frozen momentum rules on unseen NSE history",
+    "exam_window": [
+      "2015-01-01",
+      "2021-10-31"
+    ],
+    "full_window_reported": [
+      "2015-01-01",
+      "2026-11-30"
+    ],
+    "data": "NSE bhavcopy EQ+BE, Jan 2014 onwards, ETFs/index funds removed, corporate actions repaired by bot/pit.py",
+    "universe": {
+      "primary": 500,
+      "robustness": 1000,
+      "rank": "63-day average money traded, re-ranked monthly"
+    },
+    "rules": {
+      "mom": "XSMomentum(top=20, lookback=252, skip=21), monthly",
+      "mom_volt": "VolTarget(mom, target=0.20, days=126)"
+    },
+    "benchmark": "EqualWeight over the same universe, monthly",
+    "also_reported": [
+      "Buy and hold",
+      "top 1000",
+      "capital 1 crore",
+      "full 2015-2026",
+      "calendar years"
+    ],
+    "costs": "Costs.india_delivery(slippage=0.0005); whole_shares=True; max_volume=0.05",
+    "capital": {
+      "primary": 1000000,
+      "robustness": 10000000
+    },
+    "warmup_days": 252,
+    "pass_rule": [
+      "Sharpe above benchmark",
+      "reality check over 2 rules vs benchmark p < 0.05",
+      "worst fall no deeper than 1.5 x benchmark worst fall"
+    ],
+    "frozen": "No rule, setting, window or pass bar changes after registering. Gaps in the data are reported."
+  }
+}

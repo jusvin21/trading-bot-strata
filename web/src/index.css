@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* One dark theme. Colours are named by the JOB they do, so a page never hard-codes hex.
+   Rule we keep: green = gain / low risk, amber = caution, red = loss / high risk.
+   The extra colours (violet, cyan, pink) are only for decoration: sections, icons, headers. */
+@theme {
+  --color-bg: #0a0e1a;
+  --color-panel: #111827;
+  --color-panel-2: #1a2235;
+  --color-line: #243049;
+  --color-ink: #eef2ff;          /* main text */
+  --color-muted: #94a3b8;        /* secondary text */
+  --color-accent: #4f8cff;       /* the bot / strategy series */
+  --color-violet: #a78bfa;
+  --color-cyan: #22d3ee;
+  --color-pink: #f472b6;
+  --color-good: #22c55e;         /* gains, Low risk */
+  --color-warn: #fbbf24;         /* Medium risk, cautions */
+  --color-bad: #f43f5e;          /* losses, High risk, drawdowns */
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  color: var(--color-ink);
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgb(79 140 255 / 0.16), transparent 60%),
+    radial-gradient(800px 500px at 95% 0%, rgb(167 139 250 / 0.14), transparent 60%),
+    radial-gradient(700px 600px at 60% 110%, rgb(34 211 238 / 0.08), transparent 60%),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Glass card: slightly see-through panel with a soft top highlight. */
+.glass {
+  background: linear-gradient(180deg, rgb(26 34 53 / 0.85), rgb(17 24 39 / 0.85));
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+.lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 18px 40px -14px rgb(79 140 255 / 0.35); }
+
+.text-gradient {
+  background: linear-gradient(90deg, #8fb5ff 0%, #c4b5fd 50%, #f9a8d4 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bar-good { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.bar-warn { background: linear-gradient(90deg, #f59e0b, #fde047); }
+.bar-bad  { background: linear-gradient(90deg, #e11d48, #fb7185); }
+.bar-accent { background: linear-gradient(90deg, #4f8cff, #a78bfa); }
+
+/* thin scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #2a3650 transparent; }
+
+.prose-report h1 { font-size: 1.25rem; font-weight: 700; margin: .25rem 0 .75rem; }
+.prose-report h2 { font-size: 1.05rem; font-weight: 600; margin: 1.25rem 0 .5rem; color: var(--color-accent); }
+.prose-report h3 { font-weight: 600; margin: 1rem 0 .25rem; }
+.prose-report ul { list-style: disc; padding-left: 1.25rem; color: var(--color-muted); }
+.prose-report p { margin: .25rem 0; }
+.prose-report table { border-collapse: collapse; margin-top: .5rem; font-size: .85rem; }
+.prose-report td, .prose-report th { border: 1px solid var(--color-line); padding: .25rem .5rem; }
+
+/* Stat tiles get a coloured glow strip; colour cycles across a row. */
+.stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #4f8cff, #a78bfa); }
+.stat::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 9999px; background: radial-gradient(circle, rgb(79 140 255 / .18), transparent 70%); }
+.stat:nth-child(4n+2)::before { background: linear-gradient(90deg, #a78bfa, #f472b6); }
+.stat:nth-child(4n+2)::after { background: radial-gradient(circle, rgb(167 139 250 / .2), transparent 70%); }
+.stat:nth-child(4n+3)::before { background: linear-gradient(90deg, #22d3ee, #4f8cff); }
+.stat:nth-child(4n+3)::after { background: radial-gradient(circle, rgb(34 211 238 / .16), transparent 70%); }
+.stat:nth-child(4n+4)::before { background: linear-gradient(90deg, #f472b6, #fbbf24); }
+.stat:nth-child(4n+4)::after { background: radial-gradient(circle, rgb(244 114 182 / .16), transparent 70%); }
+
+/* Hover cards: fade + grow in, small arrow pointing at the word. */
+@keyframes card-in { from { opacity: 0; transform: translateY(var(--dy, 6px)) scale(.97); } to { opacity: 1; transform: none; } }
+.hovercard { animation: card-in .16s ease-out; }
+.hovercard.origin-bottom { --dy: -6px; }
+.hovercard-arrow { position: absolute; width: 14px; height: 14px; transform: rotate(45deg); background: var(--color-panel); border: 1px solid rgb(36 48 73 / .8); z-index: 1; }
+.hovercard-arrow.below { top: -7px; border-right: 0; border-bottom: 0; }
+.hovercard-arrow.above { bottom: -7px; border-left: 0; border-top: 0; }
+@media (prefers-reduced-motion: reduce) { .hovercard { animation: none; } }
+
+/* Loading shimmer */
+@keyframes shimmer { from { background-position: -200px 0; } to { background-position: 200px 0; } }
+.shimmer { background: linear-gradient(90deg, #1a2235 0%, #243049 50%, #1a2235 100%); background-size: 400px 100%; animation: shimmer 1.1s linear infinite; }

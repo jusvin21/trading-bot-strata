@@ -1,0 +1,66 @@
+{
+  "hash": "7a294a7c59f8",
+  "kit/risk.py": "658171e0d772",
+  "plan": {
+    "question": "Same momentum strategy, better calculations: can the worst fall shrink without losing the edge?",
+    "known_before": "The -45.5% fall (Jan 2018 - Mar 2020) was a slow slide with calm prices, so the 126-day volatility brake (mom_volt) stayed 85-100% invested. All of 2015-2026 was seen before.",
+    "base": "Momentum(top=20, 12-1), equal money, monthly",
+    "changes": {
+      "vol": "invest min(1, 20% / higher of 21- and 126-day volatility), checked weekly",
+      "steps": "picks 10-20% below their 252-day high: 2/3 invested; more than 20% below: 1/3; checked weekly",
+      "trend": "half invested when the average share is below its 200-day average; checked weekly",
+      "calm": "calmer picks get more money (1 / 63-day volatility), no holding above 10%",
+      "nse": "rank by NSE's index score: 6- and 12-month return / volatility, z-scored, equal parts",
+      "buffer": "sell only below rank 35 (1.75 x 20)",
+      "brakes": "vol + steps + trend, the strictest one decides",
+      "all": "nse + buffer + calm + brakes"
+    },
+    "other_fixed_numbers": "act between month-ends only if the invested share moves by more than 10 points",
+    "development": {
+      "data": "panel_long_clean.pkl, top 500 by money traded",
+      "window": [
+        "2015-01-01",
+        "2021-10-31"
+      ],
+      "capital": 1000000,
+      "costs": "NSE delivery itemised, slippage 0.05%"
+    },
+    "pick_rule": "of the changes with Sharpe >= base and yearly return >= base - 3 points, the highest return / worst fall. If none qualifies, keep the base.",
+    "exam_1_old_india": {
+      "data": "panel_old_india.pkl (NSE shares 1996-2013), top 200 by money traded",
+      "window": [
+        "1998-01-01",
+        "2013-12-31"
+      ],
+      "capital": 200000,
+      "costs": "NSE delivery itemised, slippage 0.25% (older, thinner market)"
+    },
+    "exam_2_london": {
+      "data": "64 FTSE 100 shares, adjusted closes 2000-2023 (skfolio-datasets), top 20%",
+      "window": [
+        "2001-02-01",
+        "2023-05-31"
+      ],
+      "capital": 1000000,
+      "costs": "0.10% commission + 0.05% slippage each side + 0.5% UK stamp duty on buys"
+    },
+    "control": "the base with a constant share invested, equal to the pick's average in that exam",
+    "pass_rule": [
+      "worst fall at least one fifth smaller than the base's",
+      "Sharpe not below the base's",
+      "return / worst fall above the control's (so timing helped, not just holding cash)"
+    ],
+    "verdict": "pass both exams = adopt; pass old India only = adopt for Indian-style data with a warning; fail old India = not adopted",
+    "warnings": "Both exam sets miss most dead companies, so only the comparison counts, not the level of return.",
+    "frozen": "One pick, one look. No rule, number, window or bar changes after registering."
+  },
+  "registered_at": "2026-12-22T19:38:44+00:00",
+  "amendments": [
+    {
+      "at": "2026-12-22T19:40:17+00:00",
+      "when": "after the first development run, before any exam run",
+      "what": "Code fix only, plan unchanged: the bare 'nse' and 'buffer' changes were re-picking shares every week instead of every month (turnover 18.6x gave it away). kit/risk.py now re-picks at month-ends only. The pick rule chose 'all' both before and after the fix.",
+      "kit/risk.py": "32cf91928c31"
+    }
+  ]
+}

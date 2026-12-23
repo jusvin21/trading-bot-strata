@@ -1,0 +1,13 @@
+pandas>=2.0
+numpy>=1.24
+yfinance>=0.2.40
+requests>=2.31
+streamlit>=1.50
+plotly>=5.20
+fastapi>=0.110
+uvicorn>=0.29
+matplotlib>=3.7
+nbformat>=5.9
+nbclient>=0.9
+ipykernel>=6.0
+notebook>=7.0

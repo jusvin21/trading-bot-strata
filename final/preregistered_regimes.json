@@ -1,0 +1,39 @@
+{
+  "hash": "ba9c43470585",
+  "registered_at": "2026-12-02T13:10:16+00:00",
+  "plan": {
+    "name": "Regime study: which strategy works in which case, and a bot that switches",
+    "cases": {
+      "trend": "equal-weight top-500 market index vs its 200-day average",
+      "storm": "63-day market volatility vs its expanding median",
+      "decided": "month-end, data to that close"
+    },
+    "strategies": [
+      "equal",
+      "trend200",
+      "tsmom",
+      "mom20",
+      "invvol",
+      "mom20_volt20",
+      "cash"
+    ],
+    "bot": "pick best average next-month return in the same case over earlier months; >= 6 earlier months else equal",
+    "compare_window": [
+      "2016-01-01",
+      "2026-11-30"
+    ],
+    "run_from": "2015-01-01",
+    "compared": [
+      "equal (benchmark)",
+      "mom20 fixed",
+      "bot"
+    ],
+    "accuracy": "share of months the bot's pick had the highest next-month return of the 7; blind guess 1/7",
+    "adopt": [
+      "bot Sharpe > equal and > mom20",
+      "reality check bot vs equal, 8 tries, p < 0.05"
+    ],
+    "engine": "Costs.india_delivery(slippage=0.0005), whole_shares, max_volume=0.05, capital 1e6, monthly, warmup 252",
+    "universe": 500
+  }
+}

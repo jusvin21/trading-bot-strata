@@ -1,0 +1,221 @@
+{
+  "hash": "4f7012c8aba4",
+  "smoke_test": false,
+  "first_day": "2014-01-01",
+  "notes": [
+    "NSE point-in-time data: 3750 shares (incl. later-delisted), 477 ETFs/index funds removed"
+  ],
+  "exam_window": [
+    "2015-01-01",
+    "2021-10-31"
+  ],
+  "luck_test": {
+    "best": "mom",
+    "rules_tried": 2,
+    "days": 1685,
+    "best_lead_per_year": 0.09606112301069872,
+    "p_value": 0.0556,
+    "n_boot": 5000,
+    "mean_block_days": 10.0
+  },
+  "verdict": {
+    "mom": {
+      "pass": false,
+      "sharpe_above_benchmark": true,
+      "luck_p_below_0.05": false,
+      "fall_within_1.5x": true
+    },
+    "mom_volt": {
+      "pass": false,
+      "sharpe_above_benchmark": true,
+      "luck_p_below_0.05": false,
+      "fall_within_1.5x": true
+    }
+  },
+  "exam_table": {
+    "mom": {
+      "start": "2015-01-01T00:00:00.000",
+      "end": "2021-10-29T00:00:00.000",
+      "final_value": 3052793.6238501244,
+      "total_return": 2.0527936239,
+      "cagr": 0.1816500459,
+      "volatility": 0.2373164918,
+      "sharpe": 0.8232631695,
+      "sortino": 1.1203096055,
+      "max_drawdown": -0.4549754548,
+      "calmar": 0.399252408,
+      "turnover_per_year": 6.3650384615,
+      "cost_drag_per_year": 0.0113911327,
+      "avg_exposure": 0.9898570734,
+      "months_beating_benchmark": 0.6097560976,
+      "beta": 1.1016831029,
+      "alpha_per_year": 0.0859626889
+    },
+    "mom_volt": {
+      "start": "2015-01-01T00:00:00.000",
+      "end": "2021-10-29T00:00:00.000",
+      "final_value": 2736174.21548994,
+      "total_return": 1.7361742155,
+      "cagr": 0.1624572422,
+      "volatility": 0.1898337057,
+      "sharpe": 0.8887964705,
+      "sortino": 1.2081462286,
+      "max_drawdown": -0.4530907402,
+      "calmar": 0.3585534371,
+      "turnover_per_year": 6.1468511337,
+      "cost_drag_per_year": 0.0113874124,
+      "avg_exposure": 0.8072552251,
+      "months_beating_benchmark": 0.5975609756,
+      "beta": 0.9016222155,
+      "alpha_per_year": 0.079180897
+    },
+    "Equal weight (benchmark)": {
+      "start": "2015-01-01T00:00:00.000",
+      "end": "2021-10-29T00:00:00.000",
+      "final_value": 1735614.1451025472,
+      "total_return": 0.7356141451,
+      "cagr": 0.0859539157,
+      "volatility": 0.1825895009,
+      "sharpe": 0.5439130057,
+      "sortino": 0.7040660214,
+      "max_drawdown": -0.5595789435,
+      "calmar": 0.1536046284,
+      "turnover_per_year": 1.635569518,
+      "cost_drag_per_year": 0.0150848356,
+      "avg_exposure": 0.9656896809,
+      "months_beating_benchmark": 0.0,
+      "beta": 1.0,
+      "alpha_per_year": -2.732189475e-17
+    },
+    "Buy and hold": {
+      "start": "2015-01-01T00:00:00.000",
+      "end": "2021-10-29T00:00:00.000",
+      "final_value": 4.891461935e+30,
+      "total_return": 4.891461935e+24,
+      "cagr": 4924.2291064053,
+      "volatility": 2.1234882679,
+      "sharpe": 4.9301074541,
+      "sortino": 22.9440992657,
+      "max_drawdown": -0.6,
+      "calmar": 8207.0485106755,
+      "turnover_per_year": 1.059331992e-25,
+      "cost_drag_per_year": 1.786273148e-28,
+      "avg_exposure": 0.9519418909,
+      "months_beating_benchmark": 0.743902439,
+      "beta": 0.487246755,
+      "alpha_per_year": 10.4206354968
+    }
+  },
+  "robustness": {
+    "top 1000": {
+      "mom": {
+        "cagr": 0.2043001491,
+        "sharpe": 0.9510616391,
+        "max_drawdown": -0.4709691959
+      },
+      "mom_volt": {
+        "cagr": 0.1661463946,
+        "sharpe": 0.9373419386,
+        "max_drawdown": -0.4890298803
+      },
+      "Equal weight (benchmark)": {
+        "cagr": 0.0887308696,
+        "sharpe": 0.5610413118,
+        "max_drawdown": -0.6209259117
+      },
+      "Buy and hold": {
+        "cagr": 4442.6097121208,
+        "sharpe": 4.8978154456,
+        "max_drawdown": -0.6
+      }
+    },
+    "capital 1 crore": {
+      "mom": {
+        "cagr": 0.1798198882,
+        "sharpe": 0.8161897421,
+        "max_drawdown": -0.454264528
+      },
+      "mom_volt": {
+        "cagr": 0.1556149699,
+        "sharpe": 0.8563502371,
+        "max_drawdown": -0.4513583465
+      },
+      "Equal weight (benchmark)": {
+        "cagr": 0.1004067936,
+        "sharpe": 0.6113977944,
+        "max_drawdown": -0.5449623965
+      },
+      "Buy and hold": {
+        "cagr": 4924.9791301024,
+        "sharpe": 4.9300179833,
+        "max_drawdown": -0.6
+      }
+    },
+    "full 2015-2026": {
+      "mom": {
+        "cagr": 0.1784590332,
+        "sharpe": 0.8514249854,
+        "max_drawdown": -0.4549754548
+      },
+      "mom_volt": {
+        "cagr": 0.1738858284,
+        "sharpe": 0.9469185898,
+        "max_drawdown": -0.4530907402
+      },
+      "Equal weight (benchmark)": {
+        "cagr": 0.0923928664,
+        "sharpe": 0.5935223014,
+        "max_drawdown": -0.5595789435
+      },
+      "Buy and hold": {
+        "cagr": 130.5590590103,
+        "sharpe": 3.6608547177,
+        "max_drawdown": -0.6
+      }
+    }
+  },
+  "calendar_years": {
+    "2015": {
+      "mom": 0.3710922424,
+      "mom_volt": 0.2216940801,
+      "Equal weight (benchmark)": 0.0518367282,
+      "Buy and hold": 0.0683056415
+    },
+    "2016": {
+      "mom": -0.2670264229,
+      "mom_volt": -0.1805727365,
+      "Equal weight (benchmark)": -0.0267363409,
+      "Buy and hold": 39.3101139157
+    },
+    "2017": {
+      "mom": 0.902013434,
+      "mom_volt": 0.7808909145,
+      "Equal weight (benchmark)": 0.4715028991,
+      "Buy and hold": 87278353.04200777
+    },
+    "2018": {
+      "mom": -0.1761885467,
+      "mom_volt": -0.1563938641,
+      "Equal weight (benchmark)": -0.2348344917,
+      "Buy and hold": 2656.6538238292
+    },
+    "2019": {
+      "mom": -0.0454808756,
+      "mom_volt": -0.0536652436,
+      "Equal weight (benchmark)": -0.1196971727,
+      "Buy and hold": 895643916.9960337
+    },
+    "2020": {
+      "mom": 0.4535201591,
+      "mom_volt": 0.3154630712,
+      "Equal weight (benchmark)": 0.2090330173,
+      "Buy and hold": 545.75
+    },
+    "2021": {
+      "mom": 0.3973183231,
+      "mom_volt": 0.4614042542,
+      "Equal weight (benchmark)": 0.4147756523,
+      "Buy and hold": 0.0
+    }
+  }
+}

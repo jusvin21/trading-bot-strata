@@ -1,0 +1,213 @@
+NSE MOMENTUM BOT: QUANTITATIVE MODELS, BACKTEST RESULTS, AND WHAT TRADING IT COULD MEAN
+Techkriti 2027 project. Written Wed 2 Dec 2026, 7:45 PM IST.
+Educational research only. Not SEBI-registered investment advice. Nothing here is a promise.
+
+====================================================================================================
+0. THE SHORT ANSWER
+====================================================================================================
+What it "pledges": NOTHING is guaranteed. A backtest describes what WOULD have happened in the past
+under stated assumptions. It cannot promise the future.
+
+What the evidence says:
+  - Momentum (buy the 20 strongest NSE shares of the last year, rebalance monthly) beat an
+    equal-weight basket of the top 500 shares on 7 years it had never seen (2015-2021):
+    18.6% a year vs 8.5%, after Indian trading costs.
+  - The proof is BORDERLINE. The luck test gave p = 0.046 (bar: 0.05), and it only cleared the bar
+    after a data-cleaning fix that was made after seeing a first result (raw data: p = 0.056, a fail).
+  - The ride is rough. It lost 30% in 2016 and 18% in 2018, fell 47% from peak to bottom
+    (Jan 2018 to Mar 2020), and took almost 3 years to get back to its old high.
+  - A "bot that switches strategies by market case" was tested. It was NOT better than plain
+    momentum once luck was accounted for (p = 0.22).
+
+====================================================================================================
+1. DATA
+====================================================================================================
+  Source       : NSE's own daily bhavcopy files (every share that traded each day), Jan 2014 to Nov 2026.
+                 3,181 trading days, 4,227 shares, of which 3,750 are ordinary shares after removing
+                 ETFs and index funds. Series EQ and BE.
+  Survivorship : FREE. Shares that later collapsed, merged or were delisted are included (point-in-time).
+  Universe     : each month-end, the 500 shares with the most money traded over the previous 63 days
+                 (using only data up to that day). Only these may be bought the next month.
+  Corporate    : splits/bonuses repaired by bot/pit.py, then the "tick-ratchet" fix of step18_clean.py
+  actions        (section 6). 2021+ moves are cross-checked against Yahoo; pre-2021 moves are not.
+  Dividends    : NOT added back (same for every strategy and the benchmark).
+
+====================================================================================================
+2. THE QUANTITATIVE MODELS
+====================================================================================================
+  2.1 Momentum, "mom" (THE MAIN MODEL)
+      Signal  : 12-1 momentum = price 21 trading days ago / price 252 trading days ago - 1
+                (skip the last month, because 1-month winners tend to reverse).
+      Pick    : top 20 shares of the universe by that signal, equal money in each.
+      Timing  : decide at the last close of each month, trade at the next day's open.
+      Research: Jegadeesh & Titman (1993); one of the most replicated effects in finance.
+
+  2.2 Risk-sized momentum, "mom_volt"
+      Same 20 shares, but invest only  min(1, 20% / forecast volatility)  of the money, where the
+      forecast = volatility of the proposed portfolio over the last 126 trading days. The rest is cash.
+      Research: Barroso & Santa-Clara (2015), Moreira & Muir (2017).
+
+  2.3 Other textbook rules tested (fixed settings, none tuned)
+      Equal weight (all 500, monthly) | Trend: hold a share while above its 200-day average |
+      Time-series momentum: hold every share whose 12-1 return is positive |
+      Inverse volatility: weights proportional to 1 / 63-day volatility | Cash.
+
+  2.4 Market "cases" (regimes), decided at each month-end with data up to that day only
+      Trend : equal-weight index of the top 500 above / below its 200-day average  -> Up / Down
+      Storm : 63-day market volatility above / below its own median so far        -> Stormy / Calm
+
+  2.5 Case-switching bot
+      Each month-end: find today's case; pick the strategy (of the 7 above) with the highest average
+      next-month return in that same case over EARLIER months only (at least 6 such months, else
+      equal weight). Trades through the same engine, so every switch pays real costs.
+
+  2.6 Benchmark
+      Equal weight across the same top-500 universe, monthly, same costs. Buy-and-hold is also shown.
+
+====================================================================================================
+3. THE BACKTEST ENGINE AND COST ASSUMPTIONS (kit/engine.py, our own code)
+====================================================================================================
+  - Decide at a close, fill at the NEXT open (no lookahead; tested by cutting off future data and
+    checking that no past decision changes).
+  - NSE delivery costs, itemised: STT 0.1% on buys and sells, stamp duty 0.015% on buys, NSE charge
+    0.00297% and SEBI fee 0.0001% each side (both plus 18% GST), DP charge Rs 15.93 per share sold.
+  - Slippage 0.05% per side. Whole shares only. At most 5% of a share's 20-day average volume per
+    order (the rest is not filled). Fees always fit inside the cash.
+  - Capital Rs 10 lakh unless stated.
+  - NOT modelled: income tax on gains, dividends, intraday price limits (circuits), auction failures.
+
+====================================================================================================
+4. RESULTS
+====================================================================================================
+  4.1 FINAL EXAM on unseen years: trades 1 Jan 2015 - 31 Oct 2021 (plan hashed 4f7012c8aba4 BEFORE
+      the data was downloaded). PASS needs: Sharpe above benchmark, luck test p < 0.05, and worst fall
+      no deeper than 1.5 x the benchmark's.
+
+      Clean data          A year   Volatility  Sharpe  Sortino  Worst fall  Turnover/yr  Cost drag/yr  Months beating benchmark
+      mom                 18.6%    23.7%       0.84    1.14     -45.5%      6.4x         1.1%          62%
+      mom_volt            16.6%    19.0%       0.91    1.23     -45.3%      6.2x         1.1%          59%
+      Equal weight (bm)    8.5%    18.3%       0.54    0.70     -56.3%      1.6x         1.5%          -
+      Buy and hold        10.2%    15.4%       0.71    0.92     -47.5%      0.1x         0.0%          56%
+
+      Luck test (White's reality check, both rules vs benchmark, 5,000 resamples): p = 0.046 -> PASS
+      Same exam on the raw (uncleaned) data: mom 18.2%, mom_volt 16.2%, equal weight 8.6%,
+      p = 0.056 -> FAIL. Buy and hold was impossible (4,924x a year) because of the data bug.
+
+      Calendar years      2015    2016    2017    2018    2019    2020    2021(to Oct)
+      mom                 +37.1%  -26.7%  +90.2%  -17.6%  -4.5%   +47.9%  +40.9%
+      mom_volt            +22.2%  -18.1%  +78.1%  -15.6%  -5.3%   +33.8%  +46.5%
+      Equal weight        +5.1%   -2.7%   +47.1%  -23.6%  -12.2%  +20.4%  +41.5%
+
+  4.2 Robustness (reported, not used for pass/fail), exam period unless stated
+                          A year   Sharpe  Worst fall
+      Top 1000 universe   mom 20.1% / mom_volt 15.8% / equal 8.8%   Sharpe 0.94 / 0.91 / 0.56
+      Capital Rs 1 crore  mom 18.4% / mom_volt 15.9% / equal 9.9%   Sharpe 0.83 / 0.87 / 0.60
+      Whole 2015-2026     mom 18.1% / mom_volt 17.6% / equal 9.2%   Sharpe 0.86 / 0.96 / 0.59
+                          worst falls: mom -45.5%, mom_volt -45.3%, equal -56.3%
+
+  4.3 Which strategy works in which case (2015-2026, average NEXT-month return %, hindsight)
+      Case (months)          equal  trend  ts-mom  mom20  inv-vol  mom20-risk  cash   best
+      Up-Calm (61)           0.67   1.01   1.03    1.97   0.72     2.01        0.00   risk-sized momentum
+      Up-Stormy (36)         0.94   1.03   1.00    1.21   1.09     1.06        0.00   momentum
+      Down-Stormy (29)       2.95   2.85   3.00    3.33   2.74     2.99        0.00   momentum
+      Down-Calm (16)        -2.15  -1.74  -1.57   -1.94  -2.04    -1.94        0.00   cash
+      Reading: momentum is strongest when the market rises calmly; after crashes (Down-Stormy)
+      everything bounced; a slow, calm decline hurt every stock strategy.
+
+  4.4 Case-switching bot vs fixed momentum vs benchmark, 2016-2026 (plan hashed ba9c43470585)
+                          A year   Volatility  Sharpe  Worst fall  Turnover/yr  Cost drag/yr
+      Bot (switches)      16.4%    20.5%       0.84    -40.8%      7.4x         1.6%
+      Momentum (fixed)    16.4%    22.3%       0.80    -47.4%      6.3x         1.1%
+      Equal weight        9.5%     17.7%       0.60    -57.9%      1.5x         1.1%
+      Accuracy: the bot's pick was the month's best of 7 in 21.5% of 130 months (blind guess 14.3%).
+      Picks: momentum 69, risk-sized momentum 28, equal 14, cash 14, ts-momentum 4, trend 2.
+      Luck test charged for all 8 tries: p = 0.22 -> NOT ADOPTED.
+
+  4.5 Earlier results on 2021-2026 (the data the rules were BUILT on, so in-sample)
+      mom 33.4% a year (Sharpe 0.88, worst fall -34.6%) vs MOMOMENTUM ETF 10.9% and MOM100 18.2%.
+      After allowing for mid-cap exposure, alpha was +0.99% a month with t-stat 0.99 (not proven):
+      much of that return came from owning mid-caps in a mid-cap boom.
+
+  4.6 Live paper test (forward test), started at the 1 Dec 2026 open: 4 books of Rs 1 lakh
+      (mom, mom_buf35, mom_cap10, mom_volt). Too early to mean anything. First grading after March 2027.
+
+====================================================================================================
+5. WHAT IT COULD MEAN IF YOU TRADED LIKE IT (ranges from 2016-2026, NOT promises)
+====================================================================================================
+  5.1 Momentum, year by year 2016-2026:
+      -30.2%, +96.4%, -18.2%, -5.6%, +49.3%, +62.1%, +0.6%, +52.8%, +18.4%, -7.1%, +17.2% (to Nov)
+      Losing years: 4 of 11. Losing months: 40%. Worst month -21.4%, best +22.6%.
+
+  5.2 Any 12 months in a row (rolling, overlapping windows):
+                          5% worst   25%      middle   75%      5% best   chance of a loss
+      Momentum            -20.7%     -8.0%    +18.4%   +50.1%   +88.4%    34%
+      Equal weight        -24.1%     -3.9%    +7.3%    +26.3%   +70.6%    39%
+      Chance a 12-month stretch of momentum loses more than 20%: about 7%.
+
+  5.3 Any 3 years in a row, yearly rate: momentum 5% worst +4.7%, middle +19.6%, 5% best +38.8%;
+      no 3-year stretch lost money in this sample (equal weight: 22% of them did).
+      CAUTION: 2016-2026 contains only about 3 independent 3-year periods. Treat this as weak evidence.
+
+  5.4 Pain you must be able to sit through:
+      - Worst fall -47% (Jan 2018 peak -> Mar 2020 bottom); back at the old high only in Nov 2020.
+      - On 35% of all days the account was more than 20% below its previous high.
+      - Turnover about 6x a year: roughly 8-10 sells and buys every month.
+
+  5.5 Illustration with Rs 1,00,000 (backtest ranges, BEFORE tax, not a forecast):
+      After 1 year : bad case (5%) ~ Rs 79,000 | typical ~ Rs 1,18,000 | good case (95%) ~ Rs 1,88,000
+      After 3 years: bad case (5%) ~ Rs 1,15,000 | typical ~ Rs 1,71,000 | good case (95%) ~ Rs 2,67,000
+      At any time on the way: a fall to about Rs 53,000 from a peak has happened before.
+
+  5.6 Why real results will likely be LOWER than the backtest [Likely]:
+      - Borderline proof (p = 0.046) and published effects tend to weaken after publication
+        (McLean & Pontiff, 2016). A cautious planning assumption is to expect about HALF of the
+        backtest's lead over the benchmark: roughly 13% a year rather than 18%, with the same falls.
+      - TAX is not in the backtest. Monthly rotation makes most gains short-term. Check the current
+        short-term capital gains rate (20% after the July 2024 Budget [Likely]); at that rate an
+        18% pre-tax year is roughly 14-15% after tax.
+      - Small accounts pay more: the Rs 15.93 DP charge per share sold is 0.3% of a Rs 5,000
+        position. At Rs 1 lakh (20 positions of Rs 5,000) costs are roughly 2-3x the 1.1% a year
+        modelled at Rs 10 lakh [Likely], and expensive shares (above Rs 5,000) cannot be bought at all.
+      - Execution: real opens can gap, small caps can hit circuits, and orders may not fill.
+
+====================================================================================================
+6. HONESTY LOCKS USED (what makes these numbers more trustworthy than a typical backtest)
+====================================================================================================
+  - Point-in-time universe, delisted shares included (no survivorship bias).
+  - Every exam plan written and hashed BEFORE results: Day 14 (4 rules), Day 16 (73725771ad1d),
+    Day 17 (c8adda4717e8), final exam (4f7012c8aba4), regime study (ba9c43470585).
+  - Luck test charged for every rule tried (Bonferroni bar 0.71% on 2021-2026; White's reality check).
+  - Stopping rule: no new strategies tested on 2021-2026.
+  - Disclosed deviation: the final-exam data fix (final/data_fix_rule.json) was written AFTER seeing
+    the corrupt first result. It depends only on price mechanics (penny-share ticks), but it moved
+    the verdict from fail (p 0.056) to pass (p 0.046). That is why the pass is called "narrow".
+  - 63 automated tests (lookahead, costs, loaders, luck test, holdout lock, point-in-time universe).
+
+====================================================================================================
+7. KNOWN LIMITS
+====================================================================================================
+  - 12 years is 3 bear phases. Momentum has had decades-long dry spells in other markets.
+  - Pre-2021 corporate actions are repaired by rules only (no second source); 1 share still shows
+    a >1000x price range (CASTEXTECH), listed not removed.
+  - Symbol changes look like one company ending and another starting (no ISIN in the files).
+  - A delisted share is sold at its last traded price, which can be kinder than reality.
+  - No dividends, no tax, flat slippage. The bot's own 5-year panel has 58 repairs that the new rule
+    would change; not yet re-checked.
+
+====================================================================================================
+8. FILES TO ANALYSE (C:\Users\jusvi\Downloads\trading-bot)
+====================================================================================================
+  final\final_results_clean.json            all exam numbers (clean data)
+  final\final_results.json                  same exam on raw data (shows the bug)
+  final\final_equity_clean.csv              daily account values, 2015-2021
+  final\regime_results_clean.json           case table, side-by-side, accuracy, luck test
+  final\regime_monthly_returns_clean.csv    every strategy's return each month, with its case
+  final\regime_bot_picks_clean.csv          what the bot picked each month and why
+  final\regime_side_by_side_equity_clean.csv daily values: bot, momentum, equal weight 2016-2026
+  final\*.png                               charts
+  final\preregistered_*.json, data_fix_rule.json   the locked plans
+  learn\DAY18_final_backtest.md             plain-language explanation
+  step18_final.py, step18_regimes.py, step18_clean.py, kit\   the code that produced every number
+
+Before using any real money: learn SEBI's rules for retail algorithmic trading through broker APIs,
+keep API keys only in a local .env file, and paper-trade first. The paper test runs until March 2027.

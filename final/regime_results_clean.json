@@ -1,0 +1,105 @@
+{
+  "hash": "ba9c43470585",
+  "panel": "panel_long_clean.pkl",
+  "avg_next_month_pct_by_case": {
+    "Down-Calm": {
+      "equal": -2.154,
+      "trend200": -1.742,
+      "tsmom": -1.568,
+      "mom20": -1.941,
+      "invvol": -2.039,
+      "mom20_volt20": -1.939,
+      "cash": 0.0
+    },
+    "Down-Stormy": {
+      "equal": 2.952,
+      "trend200": 2.846,
+      "tsmom": 2.997,
+      "mom20": 3.327,
+      "invvol": 2.744,
+      "mom20_volt20": 2.992,
+      "cash": 0.0
+    },
+    "Up-Calm": {
+      "equal": 0.668,
+      "trend200": 1.009,
+      "tsmom": 1.033,
+      "mom20": 1.97,
+      "invvol": 0.716,
+      "mom20_volt20": 2.011,
+      "cash": 0.0
+    },
+    "Up-Stormy": {
+      "equal": 0.938,
+      "trend200": 1.032,
+      "tsmom": 0.999,
+      "mom20": 1.211,
+      "invvol": 1.088,
+      "mom20_volt20": 1.058,
+      "cash": 0.0
+    }
+  },
+  "months_per_case": {
+    "Down-Calm": 16,
+    "Down-Stormy": 29,
+    "Up-Calm": 61,
+    "Up-Stormy": 36
+  },
+  "best_per_case": {
+    "Down-Calm": "cash",
+    "Down-Stormy": "mom20",
+    "Up-Calm": "mom20_volt20",
+    "Up-Stormy": "mom20"
+  },
+  "side_by_side": {
+    "equal (benchmark)": {
+      "cagr": 0.0949983985,
+      "volatility": 0.1772751064,
+      "sharpe": 0.6014200549,
+      "max_drawdown": -0.5790112978,
+      "turnover_per_year": 1.5307386156,
+      "cost_drag_per_year": 0.0110429996,
+      "months_beating_benchmark": 0.0
+    },
+    "mom20 fixed": {
+      "cagr": 0.1643798807,
+      "volatility": 0.2229862314,
+      "sharpe": 0.7950457876,
+      "max_drawdown": -0.474063777,
+      "turnover_per_year": 6.2704745895,
+      "cost_drag_per_year": 0.0108486875,
+      "months_beating_benchmark": 0.5877862595
+    },
+    "bot": {
+      "cagr": 0.1641165513,
+      "volatility": 0.2053690942,
+      "sharpe": 0.8434777612,
+      "max_drawdown": -0.407765212,
+      "turnover_per_year": 7.4184312693,
+      "cost_drag_per_year": 0.0155932921,
+      "months_beating_benchmark": 0.5267175573
+    }
+  },
+  "accuracy": 0.2153846153846154,
+  "accuracy_months": 130,
+  "blind_guess": 0.14285714285714285,
+  "bot_picks": {
+    "mom20": 69,
+    "mom20_volt20": 28,
+    "equal": 14,
+    "cash": 14,
+    "tsmom": 4,
+    "trend200": 2
+  },
+  "reality_check_8": {
+    "best": "mom20",
+    "rules_tried": 8,
+    "days": 2689,
+    "best_lead_per_year": 0.07066745976637827,
+    "p_value": 0.2232,
+    "n_boot": 5000,
+    "mean_block_days": 10.0
+  },
+  "bot_alone_p": 0.084,
+  "adopt": false
+}

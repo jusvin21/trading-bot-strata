@@ -1,0 +1,13 @@
+{
+  "written_at": "2026-12-02T13:31:42Z",
+  "why": "Final exam's buy-and-hold showed 4924x a year. Diagnosis: penny shares moving one price tick (e.g. Rs 0.20 -> 0.25 -> 0.20) give +25%/-20%, +33%/-25%, +50%/-33% swings. bot/pit.py repair_returns treated the DOWN ticks as bonus/split ratios (set to 0) but kept the UP ticks, so prices only ratcheted up (KSERASERA to 1e25). 132 shares grew more than 100x.",
+  "made_after": "seeing the corrupt buy-and-hold row of the final exam (momentum and equal-weight numbers also seen). The rule below depends only on price mechanics (tick size and reversals), not on any strategy's result.",
+  "rule": [
+    "A move is repaired as a bonus/split ratio ONLY IF the raw close before it was at least Rs 10 (below that one tick of Rs 0.05 is 0.5% or more) AND the raw price does not come back to within 10% of the pre-move close in the next 10 trading days (a real split or bonus never reverses).",
+    "Otherwise the raw move is kept as a real price move, up AND down alike.",
+    "Yahoo-adjusted and 'impossible: set to 0' decisions are unchanged.",
+    "After cleaning, any share whose max/min price ratio is still above 1000 is listed in the report, not removed."
+  ],
+  "applies_to": "data/pit/panel_long.pkl only (written as panel_long_clean.pkl). The daily bot's panel.pkl is not changed by this step.",
+  "reporting": "Both the original (corrupt) and the cleaned final-exam results are shown side by side. Pass/fail bars do not change."
+}

@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+node_modules/
+.env
+.env.*
+*.bak
+*.exe
+_cloud_transfer/
+_old_streamlit_app/build/
+_old_streamlit_app/dist/
