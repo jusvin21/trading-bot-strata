@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -69,6 +70,12 @@ def test_dividends_and_odd_changes_leave_shares_alone():
     assert b.positions["X"].qty == 100
 
 
+class StoppedClock(datetime):
+    @classmethod
+    def now(cls):
+        return cls(2026, 1, 1, 19, 0)
+
+
 def test_crash_while_saving_keeps_the_old_file():
     with tempfile.TemporaryDirectory() as t:
         f = Path(t) / "state.json"
@@ -86,8 +93,13 @@ def test_crash_while_saving_keeps_the_old_file():
         finally:
             safe_io.os.replace = real
         assert f.read_text() == "one" and not list(Path(t).glob("*.tmp"))
-        for i in range(40):
-            safe_io.save_account(f, f"v{i}")
+        clock = safe_io.datetime
+        safe_io.datetime = StoppedClock                          # as on Windows: many saves see the same time
+        try:
+            for i in range(40):
+                safe_io.save_account(f, f"v{i}")
+        finally:
+            safe_io.datetime = clock
         kept = sorted((Path(t) / "backups").glob("state_*.json"))
         assert len(kept) == 30 and kept[-1].read_text() == "v38"
         assert safe_io.save_account(f, "v39") is False           # nothing new: no extra backup

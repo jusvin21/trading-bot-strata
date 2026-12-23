@@ -12,7 +12,7 @@ from __future__ import annotations
 import os
 import shutil
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 KEEP = 30
@@ -42,6 +42,16 @@ def write_atomic(path, text: str) -> None:
         tmp.unlink(missing_ok=True)
 
 
+def _backup_name(folder: Path, path: Path) -> Path:
+    """A backup name that sorts after every earlier one. The Windows clock moves in steps, so two quick
+    saves can see the same time; the later one is then named a microsecond after the newest backup."""
+    t, fmt = datetime.now(), "%Y%m%d_%H%M%S_%f"
+    names = sorted(folder.glob(f"{path.stem}_*{path.suffix}"))
+    if names:
+        t = max(t, datetime.strptime(names[-1].stem[len(path.stem) + 1:], fmt) + timedelta(microseconds=1))
+    return folder / f"{path.stem}_{t.strftime(fmt)}{path.suffix}"
+
+
 def save_account(path, text: str, keep: int = KEEP) -> bool:
     """Back up the current file, then swap in the new text. Returns False if nothing changed."""
     path = Path(path)
@@ -51,7 +61,7 @@ def save_account(path, text: str, keep: int = KEEP) -> bool:
             return False
         folder = path.parent / "backups"
         folder.mkdir(exist_ok=True)
-        shutil.copy2(path, folder / f"{path.stem}_{datetime.now():%Y%m%d_%H%M%S_%f}{path.suffix}")
+        shutil.copy2(path, _backup_name(folder, path))
         for old in sorted(folder.glob(f"{path.stem}_*{path.suffix}"))[:-keep]:
             old.unlink()
     write_atomic(path, text)
