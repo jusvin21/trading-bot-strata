@@ -1,0 +1,1601 @@
+{
+ "short windows": {
+  "old": {
+   "market": {
+    "21 days": [
+     0.0,
+     -0.067
+    ],
+    "63 days": [
+     0.0,
+     -0.11
+    ],
+    "252 days": [
+     0.0,
+     -0.1
+    ]
+   },
+   "team": {
+    "21 days": [
+     0.478,
+     -0.035
+    ],
+    "63 days": [
+     0.428,
+     -0.049
+    ],
+    "252 days": [
+     0.36,
+     -0.051
+    ]
+   },
+   "calm": {
+    "21 days": [
+     0.49,
+     -0.042
+    ],
+    "63 days": [
+     0.444,
+     -0.063
+    ],
+    "252 days": [
+     0.387,
+     -0.091
+    ]
+   },
+   "low beta": {
+    "21 days": [
+     0.482,
+     -0.04
+    ],
+    "63 days": [
+     0.427,
+     -0.063
+    ],
+    "252 days": [
+     0.33,
+     -0.095
+    ]
+   },
+   "no lottery": {
+    "21 days": [
+     0.486,
+     -0.044
+    ],
+    "63 days": [
+     0.435,
+     -0.075
+    ],
+    "252 days": [
+     0.315,
+     -0.098
+    ]
+   },
+   "calm winners": {
+    "21 days": [
+     0.531,
+     -0.049
+    ],
+    "63 days": [
+     0.501,
+     -0.066
+    ],
+    "252 days": [
+     0.54,
+     -0.075
+    ]
+   },
+   "sell in May": {
+    "21 days": [
+     0.451,
+     -0.038
+    ],
+    "63 days": [
+     0.442,
+     -0.044
+    ],
+    "252 days": [
+     0.43,
+     -0.008
+    ]
+   },
+   "share trend": {
+    "21 days": [
+     0.452,
+     -0.035
+    ],
+    "63 days": [
+     0.386,
+     -0.045
+    ],
+    "252 days": [
+     0.209,
+     -0.015
+    ]
+   },
+   "momentum": {
+    "21 days": [
+     0.563,
+     -0.065
+    ],
+    "63 days": [
+     0.581,
+     -0.096
+    ],
+    "252 days": [
+     0.653,
+     -0.096
+    ]
+   },
+   "near its high": {
+    "21 days": [
+     0.42,
+     -0.049
+    ],
+    "63 days": [
+     0.326,
+     -0.07
+    ],
+    "252 days": [
+     0.179,
+     -0.083
+    ]
+   },
+   "old losers": {
+    "21 days": [
+     0.495,
+     -0.075
+    ],
+    "63 days": [
+     0.511,
+     -0.125
+    ],
+    "252 days": [
+     0.603,
+     -0.115
+    ]
+   },
+   "same month": {
+    "21 days": [
+     0.57,
+     -0.073
+    ],
+    "63 days": [
+     0.621,
+     -0.12
+    ],
+    "252 days": [
+     0.728,
+     -0.131
+    ]
+   },
+   "month losers": {
+    "21 days": [
+     0.489,
+     -0.061
+    ],
+    "63 days": [
+     0.462,
+     -0.097
+    ],
+    "252 days": [
+     0.449,
+     -0.089
+    ]
+   },
+   "week losers": {
+    "21 days": [
+     0.702,
+     -0.075
+    ],
+    "63 days": [
+     0.77,
+     -0.101
+    ],
+    "252 days": [
+     0.837,
+     -0.019
+    ]
+   },
+   "learner": {
+    "21 days": [
+     0.644,
+     -0.058
+    ],
+    "63 days": [
+     0.716,
+     -0.084
+    ],
+    "252 days": [
+     0.848,
+     -0.054
+    ]
+   },
+   "version 2": {
+    "21 days": [
+     0.527,
+     -0.054
+    ],
+    "63 days": [
+     0.483,
+     -0.076
+    ],
+    "252 days": [
+     0.531,
+     -0.086
+    ]
+   },
+   "dips": {
+    "21 days": [
+     0.62,
+     -0.057
+    ],
+    "63 days": [
+     0.674,
+     -0.076
+    ],
+    "252 days": [
+     0.835,
+     -0.047
+    ]
+   },
+   "breakout": {
+    "21 days": [
+     0.469,
+     -0.06
+    ],
+    "63 days": [
+     0.402,
+     -0.092
+    ],
+    "252 days": [
+     0.308,
+     -0.142
+    ]
+   },
+   "trend switch": {
+    "21 days": [
+     0.251,
+     -0.052
+    ],
+    "63 days": [
+     0.235,
+     -0.086
+    ],
+    "252 days": [
+     0.16,
+     -0.14
+    ]
+   },
+   "calm market": {
+    "21 days": [
+     0.295,
+     -0.061
+    ],
+    "63 days": [
+     0.292,
+     -0.105
+    ],
+    "252 days": [
+     0.2,
+     -0.105
+    ]
+   },
+   "turn of month": {
+    "21 days": [
+     0.445,
+     -0.026
+    ],
+    "63 days": [
+     0.421,
+     -0.028
+    ],
+    "252 days": [
+     0.37,
+     0.004
+    ]
+   },
+   "market with brakes": {
+    "21 days": [
+     0.25,
+     -0.051
+    ],
+    "63 days": [
+     0.244,
+     -0.079
+    ],
+    "252 days": [
+     0.224,
+     -0.088
+    ]
+   },
+   "by year": {
+    "1973": {
+     "market": -0.138,
+     "team": -0.042,
+     "calm": -0.046,
+     "low beta": -0.019,
+     "no lottery": -0.076,
+     "calm winners": 0.037,
+     "sell in May": -0.165,
+     "share trend": 0.026,
+     "momentum": 0.014,
+     "near its high": 0.025,
+     "old losers": -0.199,
+     "same month": -0.12,
+     "month losers": -0.109,
+     "week losers": -0.024,
+     "learner": -0.121,
+     "version 2": 0.127,
+     "dips": 0.03,
+     "breakout": 0.045,
+     "trend switch": -0.106,
+     "calm market": -0.147,
+     "turn of month": -0.088,
+     "market with brakes": -0.089,
+     "SPY": 0.0
+    },
+    "1974": {
+     "market": -0.232,
+     "team": -0.073,
+     "calm": -0.104,
+     "low beta": -0.097,
+     "no lottery": -0.092,
+     "calm winners": -0.125,
+     "sell in May": -0.033,
+     "share trend": 0.015,
+     "momentum": -0.226,
+     "near its high": -0.103,
+     "old losers": -0.179,
+     "same month": -0.166,
+     "month losers": -0.086,
+     "week losers": 0.008,
+     "learner": -0.158,
+     "version 2": -0.114,
+     "dips": -0.008,
+     "breakout": -0.225,
+     "trend switch": 0.004,
+     "calm market": -0.176,
+     "turn of month": 0.06,
+     "market with brakes": -0.081,
+     "SPY": 0.0
+    },
+    "1987": {
+     "market": 0.055,
+     "team": 0.058,
+     "calm": -0.002,
+     "low beta": 0.032,
+     "no lottery": 0.002,
+     "calm winners": 0.039,
+     "sell in May": 0.279,
+     "share trend": -0.007,
+     "momentum": 0.074,
+     "near its high": -0.062,
+     "old losers": 0.142,
+     "same month": 0.149,
+     "month losers": 0.109,
+     "week losers": 0.312,
+     "learner": 0.084,
+     "version 2": 0.028,
+     "dips": 0.224,
+     "breakout": -0.009,
+     "trend switch": 0.046,
+     "calm market": 0.081,
+     "turn of month": 0.181,
+     "market with brakes": 0.068,
+     "SPY": 0.0
+    },
+    "1994": {
+     "market": 0.011,
+     "team": -0.029,
+     "calm": -0.068,
+     "low beta": -0.008,
+     "no lottery": -0.03,
+     "calm winners": -0.042,
+     "sell in May": -0.03,
+     "share trend": -0.001,
+     "momentum": -0.008,
+     "near its high": -0.074,
+     "old losers": 0.032,
+     "same month": 0.112,
+     "month losers": -0.002,
+     "week losers": 0.016,
+     "learner": 0.043,
+     "version 2": -0.017,
+     "dips": -0.008,
+     "breakout": -0.021,
+     "trend switch": -0.047,
+     "calm market": 0.011,
+     "turn of month": 0.022,
+     "market with brakes": -0.02,
+     "SPY": 0.0
+    },
+    "1995": {
+     "market": 0.324,
+     "team": 0.296,
+     "calm": 0.319,
+     "low beta": 0.273,
+     "no lottery": 0.38,
+     "calm winners": 0.345,
+     "sell in May": 0.229,
+     "share trend": 0.231,
+     "momentum": 0.353,
+     "near its high": 0.272,
+     "old losers": 0.274,
+     "same month": 0.34,
+     "month losers": 0.339,
+     "week losers": 0.354,
+     "learner": 0.407,
+     "version 2": 0.395,
+     "dips": 0.345,
+     "breakout": 0.303,
+     "trend switch": 0.31,
+     "calm market": 0.324,
+     "turn of month": 0.167,
+     "market with brakes": 0.324,
+     "SPY": 0.374
+    },
+    "1996": {
+     "market": 0.199,
+     "team": 0.146,
+     "calm": 0.085,
+     "low beta": 0.103,
+     "no lottery": 0.132,
+     "calm winners": 0.225,
+     "sell in May": 0.179,
+     "share trend": 0.155,
+     "momentum": 0.22,
+     "near its high": 0.11,
+     "old losers": 0.197,
+     "same month": 0.166,
+     "month losers": 0.204,
+     "week losers": 0.242,
+     "learner": 0.25,
+     "version 2": 0.125,
+     "dips": 0.365,
+     "breakout": 0.118,
+     "trend switch": 0.165,
+     "calm market": 0.197,
+     "turn of month": 0.094,
+     "market with brakes": 0.18,
+     "SPY": 0.225
+    },
+    "1997": {
+     "market": 0.287,
+     "team": 0.24,
+     "calm": 0.274,
+     "low beta": 0.185,
+     "no lottery": 0.296,
+     "calm winners": 0.336,
+     "sell in May": 0.123,
+     "share trend": 0.222,
+     "momentum": 0.315,
+     "near its high": 0.275,
+     "old losers": 0.259,
+     "same month": 0.341,
+     "month losers": 0.218,
+     "week losers": 0.178,
+     "learner": 0.327,
+     "version 2": 0.19,
+     "dips": 0.288,
+     "breakout": 0.319,
+     "trend switch": 0.287,
+     "calm market": 0.273,
+     "turn of month": 0.186,
+     "market with brakes": 0.275,
+     "SPY": 0.335
+    },
+    "1998": {
+     "market": 0.132,
+     "team": 0.112,
+     "calm": 0.036,
+     "low beta": 0.066,
+     "no lottery": 0.017,
+     "calm winners": 0.215,
+     "sell in May": 0.249,
+     "share trend": 0.099,
+     "momentum": 0.285,
+     "near its high": 0.12,
+     "old losers": 0.163,
+     "same month": 0.268,
+     "month losers": 0.048,
+     "week losers": 0.126,
+     "learner": 0.225,
+     "version 2": 0.251,
+     "dips": -0.021,
+     "breakout": 0.17,
+     "trend switch": 0.052,
+     "calm market": 0.054,
+     "turn of month": -0.041,
+     "market with brakes": 0.102,
+     "SPY": 0.287
+    },
+    "1999": {
+     "market": 0.115,
+     "team": -0.021,
+     "calm": -0.149,
+     "low beta": -0.101,
+     "no lottery": -0.089,
+     "calm winners": 0.009,
+     "sell in May": 0.177,
+     "share trend": 0.055,
+     "momentum": 0.285,
+     "near its high": 0.098,
+     "old losers": 0.158,
+     "same month": 0.472,
+     "month losers": 0.079,
+     "week losers": 0.157,
+     "learner": 0.227,
+     "version 2": 0.217,
+     "dips": 0.121,
+     "breakout": 0.219,
+     "trend switch": 0.032,
+     "calm market": 0.096,
+     "turn of month": 0.162,
+     "market with brakes": 0.083,
+     "SPY": 0.204
+    },
+    "2000": {
+     "market": 0.094,
+     "team": 0.172,
+     "calm": 0.47,
+     "low beta": 0.122,
+     "no lottery": 0.213,
+     "calm winners": 0.161,
+     "sell in May": 0.052,
+     "share trend": 0.041,
+     "momentum": 0.047,
+     "near its high": 0.1,
+     "old losers": 0.023,
+     "same month": 0.016,
+     "month losers": -0.023,
+     "week losers": 0.083,
+     "learner": 0.034,
+     "version 2": 0.104,
+     "dips": 0.506,
+     "breakout": 0.044,
+     "trend switch": 0.083,
+     "calm market": 0.078,
+     "turn of month": 0.16,
+     "market with brakes": 0.074,
+     "SPY": -0.097
+    }
+   }
+  },
+  "recent": {
+   "market": {
+    "21 days": [
+     0.0,
+     -0.061
+    ],
+    "63 days": [
+     0.0,
+     -0.068
+    ],
+    "252 days": [
+     0.0,
+     -0.09
+    ]
+   },
+   "team": {
+    "21 days": [
+     0.458,
+     -0.035
+    ],
+    "63 days": [
+     0.375,
+     -0.037
+    ],
+    "252 days": [
+     0.263,
+     -0.039
+    ]
+   },
+   "calm": {
+    "21 days": [
+     0.459,
+     -0.041
+    ],
+    "63 days": [
+     0.4,
+     -0.058
+    ],
+    "252 days": [
+     0.315,
+     -0.059
+    ]
+   },
+   "low beta": {
+    "21 days": [
+     0.458,
+     -0.042
+    ],
+    "63 days": [
+     0.432,
+     -0.047
+    ],
+    "252 days": [
+     0.292,
+     -0.022
+    ]
+   },
+   "no lottery": {
+    "21 days": [
+     0.438,
+     -0.044
+    ],
+    "63 days": [
+     0.367,
+     -0.054
+    ],
+    "252 days": [
+     0.201,
+     -0.058
+    ]
+   },
+   "calm winners": {
+    "21 days": [
+     0.503,
+     -0.05
+    ],
+    "63 days": [
+     0.442,
+     -0.068
+    ],
+    "252 days": [
+     0.285,
+     -0.112
+    ]
+   },
+   "sell in May": {
+    "21 days": [
+     0.394,
+     -0.047
+    ],
+    "63 days": [
+     0.365,
+     -0.052
+    ],
+    "252 days": [
+     0.372,
+     -0.057
+    ]
+   },
+   "share trend": {
+    "21 days": [
+     0.39,
+     -0.033
+    ],
+    "63 days": [
+     0.314,
+     -0.046
+    ],
+    "252 days": [
+     0.181,
+     -0.056
+    ]
+   },
+   "momentum": {
+    "21 days": [
+     0.544,
+     -0.06
+    ],
+    "63 days": [
+     0.528,
+     -0.077
+    ],
+    "252 days": [
+     0.619,
+     -0.069
+    ]
+   },
+   "near its high": {
+    "21 days": [
+     0.459,
+     -0.043
+    ],
+    "63 days": [
+     0.39,
+     -0.058
+    ],
+    "252 days": [
+     0.223,
+     -0.074
+    ]
+   },
+   "old losers": {
+    "21 days": [
+     0.512,
+     -0.067
+    ],
+    "63 days": [
+     0.541,
+     -0.085
+    ],
+    "252 days": [
+     0.555,
+     -0.047
+    ]
+   },
+   "same month": {
+    "21 days": [
+     0.463,
+     -0.075
+    ],
+    "63 days": [
+     0.476,
+     -0.109
+    ],
+    "252 days": [
+     0.435,
+     -0.179
+    ]
+   },
+   "month losers": {
+    "21 days": [
+     0.469,
+     -0.054
+    ],
+    "63 days": [
+     0.323,
+     -0.073
+    ],
+    "252 days": [
+     0.071,
+     -0.11
+    ]
+   },
+   "week losers": {
+    "21 days": [
+     0.471,
+     -0.077
+    ],
+    "63 days": [
+     0.399,
+     -0.104
+    ],
+    "252 days": [
+     0.179,
+     -0.138
+    ]
+   },
+   "learner": {
+    "21 days": [
+     0.445,
+     -0.081
+    ],
+    "63 days": [
+     0.438,
+     -0.108
+    ],
+    "252 days": [
+     0.189,
+     -0.181
+    ]
+   },
+   "version 2": {
+    "21 days": [
+     0.524,
+     -0.063
+    ],
+    "63 days": [
+     0.493,
+     -0.082
+    ],
+    "252 days": [
+     0.583,
+     -0.076
+    ]
+   },
+   "dips": {
+    "21 days": [
+     0.428,
+     -0.061
+    ],
+    "63 days": [
+     0.352,
+     -0.091
+    ],
+    "252 days": [
+     0.259,
+     -0.047
+    ]
+   },
+   "breakout": {
+    "21 days": [
+     0.492,
+     -0.063
+    ],
+    "63 days": [
+     0.422,
+     -0.09
+    ],
+    "252 days": [
+     0.257,
+     -0.149
+    ]
+   },
+   "trend switch": {
+    "21 days": [
+     0.212,
+     -0.047
+    ],
+    "63 days": [
+     0.214,
+     -0.064
+    ],
+    "252 days": [
+     0.178,
+     -0.11
+    ]
+   },
+   "calm market": {
+    "21 days": [
+     0.279,
+     -0.049
+    ],
+    "63 days": [
+     0.281,
+     -0.066
+    ],
+    "252 days": [
+     0.278,
+     -0.063
+    ]
+   },
+   "turn of month": {
+    "21 days": [
+     0.367,
+     -0.023
+    ],
+    "63 days": [
+     0.362,
+     -0.042
+    ],
+    "252 days": [
+     0.215,
+     -0.07
+    ]
+   },
+   "market with brakes": {
+    "21 days": [
+     0.227,
+     -0.05
+    ],
+    "63 days": [
+     0.195,
+     -0.068
+    ],
+    "252 days": [
+     0.063,
+     -0.102
+    ]
+   },
+   "by year": {
+    "2020": {
+     "market": 0.145,
+     "team": 0.062,
+     "calm": 0.015,
+     "low beta": 0.045,
+     "no lottery": 0.066,
+     "calm winners": 0.057,
+     "sell in May": 0.144,
+     "share trend": 0.046,
+     "momentum": 0.069,
+     "near its high": 0.058,
+     "old losers": 0.214,
+     "same month": 0.15,
+     "month losers": 0.147,
+     "week losers": 0.113,
+     "learner": 0.117,
+     "version 2": 0.05,
+     "dips": 0.099,
+     "breakout": 0.092,
+     "trend switch": 0.145,
+     "calm market": 0.086,
+     "turn of month": 0.01,
+     "market with brakes": 0.115,
+     "SPY": 0.137
+    },
+    "2021": {
+     "market": 0.299,
+     "team": 0.208,
+     "calm": 0.192,
+     "low beta": 0.173,
+     "no lottery": 0.248,
+     "calm winners": 0.199,
+     "sell in May": 0.21,
+     "share trend": 0.21,
+     "momentum": 0.176,
+     "near its high": 0.23,
+     "old losers": 0.304,
+     "same month": 0.237,
+     "month losers": 0.268,
+     "week losers": 0.221,
+     "learner": 0.282,
+     "version 2": 0.106,
+     "dips": 0.139,
+     "breakout": 0.202,
+     "trend switch": 0.299,
+     "calm market": 0.254,
+     "turn of month": 0.028,
+     "market with brakes": 0.299,
+     "SPY": 0.287
+    },
+    "2022": {
+     "market": -0.113,
+     "team": -0.071,
+     "calm": -0.019,
+     "low beta": -0.032,
+     "no lottery": -0.083,
+     "calm winners": -0.139,
+     "sell in May": -0.068,
+     "share trend": -0.088,
+     "momentum": -0.07,
+     "near its high": -0.104,
+     "old losers": 0.013,
+     "same month": -0.209,
+     "month losers": -0.136,
+     "week losers": -0.128,
+     "learner": -0.222,
+     "version 2": -0.089,
+     "dips": 0.004,
+     "breakout": -0.146,
+     "trend switch": -0.153,
+     "calm market": -0.093,
+     "turn of month": -0.022,
+     "market with brakes": -0.138,
+     "SPY": -0.182
+    },
+    "2023": {
+     "market": 0.144,
+     "team": 0.044,
+     "calm": -0.053,
+     "low beta": -0.011,
+     "no lottery": 0.001,
+     "calm winners": 0.045,
+     "sell in May": 0.24,
+     "share trend": 0.06,
+     "momentum": 0.105,
+     "near its high": 0.047,
+     "old losers": 0.148,
+     "same month": 0.168,
+     "month losers": 0.078,
+     "week losers": 0.032,
+     "learner": 0.143,
+     "version 2": 0.03,
+     "dips": 0.031,
+     "breakout": 0.017,
+     "trend switch": 0.036,
+     "calm market": 0.128,
+     "turn of month": 0.082,
+     "market with brakes": 0.095,
+     "SPY": 0.262
+    },
+    "2024": {
+     "market": 0.13,
+     "team": 0.126,
+     "calm": 0.153,
+     "low beta": 0.121,
+     "no lottery": 0.122,
+     "calm winners": 0.199,
+     "sell in May": 0.047,
+     "share trend": 0.114,
+     "momentum": 0.225,
+     "near its high": 0.155,
+     "old losers": 0.133,
+     "same month": 0.142,
+     "month losers": 0.056,
+     "week losers": 0.096,
+     "learner": 0.066,
+     "version 2": 0.256,
+     "dips": 0.092,
+     "breakout": 0.21,
+     "trend switch": 0.13,
+     "calm market": 0.127,
+     "turn of month": -0.073,
+     "market with brakes": 0.13,
+     "SPY": 0.249
+    },
+    "2025": {
+     "market": 0.116,
+     "team": 0.049,
+     "calm": 0.075,
+     "low beta": 0.057,
+     "no lottery": 0.003,
+     "calm winners": 0.063,
+     "sell in May": 0.016,
+     "share trend": 0.066,
+     "momentum": 0.096,
+     "near its high": 0.033,
+     "old losers": 0.055,
+     "same month": 0.132,
+     "month losers": 0.075,
+     "week losers": 0.115,
+     "learner": 0.158,
+     "version 2": 0.113,
+     "dips": 0.04,
+     "breakout": 0.066,
+     "trend switch": 0.076,
+     "calm market": 0.051,
+     "turn of month": 0.006,
+     "market with brakes": 0.068,
+     "SPY": 0.177
+    },
+    "2026": {
+     "market": 0.136,
+     "team": 0.079,
+     "calm": 0.047,
+     "low beta": 0.096,
+     "no lottery": 0.072,
+     "calm winners": 0.078,
+     "sell in May": 0.065,
+     "share trend": 0.099,
+     "momentum": 0.155,
+     "near its high": 0.064,
+     "old losers": 0.183,
+     "same month": 0.112,
+     "month losers": 0.156,
+     "week losers": 0.18,
+     "learner": 0.129,
+     "version 2": 0.162,
+     "dips": 0.0,
+     "breakout": 0.07,
+     "trend switch": 0.136,
+     "calm market": 0.136,
+     "turn of month": 0.152,
+     "market with brakes": 0.131,
+     "SPY": 0.085
+    }
+   },
+   "SPY": {
+    "sharpe": 0.753,
+    "cagr": 0.1548,
+    "fall": -0.245,
+    "swing": 0.1685
+   }
+  }
+ },
+ "costs": {
+  "old, 0.30% a side": {
+   "market": {
+    "sharpe": 0.5704,
+    "cagr": 0.1495,
+    "fall": -0.4066,
+    "swing": 0.1467,
+    "turnover": 0.9105,
+    "invested": 0.9998,
+    "cost": 0.0025,
+    "names": 500.0
+   },
+   "calm": {
+    "sharpe": 0.5402,
+    "cagr": 0.12,
+    "fall": -0.2302,
+    "swing": 0.095,
+    "turnover": 3.5926,
+    "invested": 0.8658,
+    "cost": 0.0116,
+    "names": 19.9971,
+    "lead": -0.03
+   },
+   "low beta": {
+    "sharpe": 0.4902,
+    "cagr": 0.112,
+    "fall": -0.2828,
+    "swing": 0.0891,
+    "turnover": 5.0561,
+    "invested": 0.8731,
+    "cost": 0.0146,
+    "names": 49.9783,
+    "lead": -0.08
+   },
+   "no lottery": {
+    "sharpe": 0.2494,
+    "cagr": 0.0901,
+    "fall": -0.3005,
+    "swing": 0.0983,
+    "turnover": 17.2899,
+    "invested": 0.869,
+    "cost": 0.0507,
+    "names": 49.967,
+    "lead": -0.321
+   },
+   "calm winners": {
+    "sharpe": 0.6821,
+    "cagr": 0.1511,
+    "fall": -0.2944,
+    "swing": 0.1192,
+    "turnover": 5.232,
+    "invested": 0.8689,
+    "cost": 0.0153,
+    "names": 49.9809,
+    "lead": 0.112
+   },
+   "sell in May": {
+    "sharpe": 0.7809,
+    "cagr": 0.149,
+    "fall": -0.2533,
+    "swing": 0.099,
+    "turnover": 2.4922,
+    "invested": 0.4893,
+    "cost": 0.0073,
+    "names": 434.9776,
+    "lead": 0.211
+   },
+   "share trend": {
+    "sharpe": 0.4843,
+    "cagr": 0.1115,
+    "fall": -0.2897,
+    "swing": 0.0891,
+    "turnover": 2.5294,
+    "invested": 0.5899,
+    "cost": 0.0076,
+    "names": 322.6028,
+    "lead": -0.086
+   }
+  },
+  "old, NSE delivery": {
+   "market": {
+    "sharpe": 0.5784,
+    "cagr": 0.1509,
+    "fall": -0.4059,
+    "swing": 0.1467,
+    "turnover": 0.9114,
+    "invested": 0.9998,
+    "cost": 0.0014,
+    "names": 500.0
+   },
+   "calm": {
+    "sharpe": 0.597,
+    "cagr": 0.126,
+    "fall": -0.2241,
+    "swing": 0.0949,
+    "turnover": 3.5883,
+    "invested": 0.8657,
+    "cost": 0.0062,
+    "names": 19.9971,
+    "lead": 0.019
+   },
+   "low beta": {
+    "sharpe": 0.5663,
+    "cagr": 0.1196,
+    "fall": -0.2818,
+    "swing": 0.089,
+    "turnover": 5.0708,
+    "invested": 0.8731,
+    "cost": 0.0078,
+    "names": 49.9783,
+    "lead": -0.012
+   },
+   "no lottery": {
+    "sharpe": 0.4905,
+    "cagr": 0.1159,
+    "fall": -0.2826,
+    "swing": 0.0976,
+    "turnover": 17.3537,
+    "invested": 0.8689,
+    "cost": 0.0272,
+    "names": 49.967,
+    "lead": -0.088
+   },
+   "calm winners": {
+    "sharpe": 0.7419,
+    "cagr": 0.1592,
+    "fall": -0.2932,
+    "swing": 0.1192,
+    "turnover": 5.2429,
+    "invested": 0.8688,
+    "cost": 0.0082,
+    "names": 49.9809,
+    "lead": 0.164
+   },
+   "sell in May": {
+    "sharpe": 0.8152,
+    "cagr": 0.1529,
+    "fall": -0.2486,
+    "swing": 0.0989,
+    "turnover": 2.4959,
+    "invested": 0.4893,
+    "cost": 0.0039,
+    "names": 434.9776,
+    "lead": 0.237
+   },
+   "share trend": {
+    "sharpe": 0.5238,
+    "cagr": 0.1154,
+    "fall": -0.2893,
+    "swing": 0.0891,
+    "turnover": 2.5325,
+    "invested": 0.5898,
+    "cost": 0.0041,
+    "names": 322.6028,
+    "lead": -0.055
+   }
+  },
+  "recent, 0.30% a side": {
+   "market": {
+    "sharpe": 0.659,
+    "cagr": 0.1325,
+    "fall": -0.2138,
+    "swing": 0.1609,
+    "turnover": 0.8946,
+    "invested": 0.9994,
+    "cost": 0.0028,
+    "names": 503.5
+   },
+   "calm": {
+    "sharpe": 0.238,
+    "cagr": 0.0527,
+    "fall": -0.1734,
+    "swing": 0.1086,
+    "turnover": 5.0651,
+    "invested": 0.8992,
+    "cost": 0.0154,
+    "names": 20.0,
+    "lead": -0.421
+   },
+   "low beta": {
+    "sharpe": 0.3146,
+    "cagr": 0.0613,
+    "fall": -0.1274,
+    "swing": 0.1081,
+    "turnover": 4.673,
+    "invested": 0.91,
+    "cost": 0.0142,
+    "names": 49.9974,
+    "lead": -0.344
+   },
+   "no lottery": {
+    "sharpe": 0.0006,
+    "cagr": 0.0257,
+    "fall": -0.2081,
+    "swing": 0.1104,
+    "turnover": 18.8526,
+    "invested": 0.9083,
+    "cost": 0.0566,
+    "names": 49.9923,
+    "lead": -0.658
+   },
+   "calm winners": {
+    "sharpe": 0.3081,
+    "cagr": 0.0639,
+    "fall": -0.2173,
+    "swing": 0.1243,
+    "turnover": 5.5472,
+    "invested": 0.8986,
+    "cost": 0.0171,
+    "names": 49.9736,
+    "lead": -0.351
+   },
+   "sell in May": {
+    "sharpe": 0.5553,
+    "cagr": 0.0964,
+    "fall": -0.177,
+    "swing": 0.1228,
+    "turnover": 2.6078,
+    "invested": 0.5023,
+    "cost": 0.0079,
+    "names": 434.4314,
+    "lead": -0.104
+   },
+   "share trend": {
+    "sharpe": 0.492,
+    "cagr": 0.0731,
+    "fall": -0.1278,
+    "swing": 0.0876,
+    "turnover": 2.9556,
+    "invested": 0.5977,
+    "cost": 0.009,
+    "names": 319.5361,
+    "lead": -0.167
+   }
+  },
+  "recent, NSE delivery": {
+   "market": {
+    "sharpe": 0.6671,
+    "cagr": 0.1339,
+    "fall": -0.2132,
+    "swing": 0.1609,
+    "turnover": 0.8943,
+    "invested": 0.9994,
+    "cost": 0.0015,
+    "names": 503.5
+   },
+   "calm": {
+    "sharpe": 0.3037,
+    "cagr": 0.0602,
+    "fall": -0.163,
+    "swing": 0.1086,
+    "turnover": 5.0528,
+    "invested": 0.8991,
+    "cost": 0.0083,
+    "names": 20.0,
+    "lead": -0.363
+   },
+   "low beta": {
+    "sharpe": 0.3755,
+    "cagr": 0.0683,
+    "fall": -0.1213,
+    "swing": 0.108,
+    "turnover": 4.6658,
+    "invested": 0.91,
+    "cost": 0.0076,
+    "names": 49.9974,
+    "lead": -0.292
+   },
+   "no lottery": {
+    "sharpe": 0.2384,
+    "cagr": 0.0529,
+    "fall": -0.1739,
+    "swing": 0.1096,
+    "turnover": 18.8539,
+    "invested": 0.9082,
+    "cost": 0.0304,
+    "names": 49.9923,
+    "lead": -0.429
+   },
+   "calm winners": {
+    "sharpe": 0.3718,
+    "cagr": 0.0723,
+    "fall": -0.2052,
+    "swing": 0.1243,
+    "turnover": 5.5345,
+    "invested": 0.8986,
+    "cost": 0.0092,
+    "names": 49.9736,
+    "lead": -0.295
+   },
+   "sell in May": {
+    "sharpe": 0.5854,
+    "cagr": 0.1004,
+    "fall": -0.1767,
+    "swing": 0.1227,
+    "turnover": 2.6092,
+    "invested": 0.5023,
+    "cost": 0.0042,
+    "names": 434.4314,
+    "lead": -0.082
+   },
+   "share trend": {
+    "sharpe": 0.5396,
+    "cagr": 0.0776,
+    "fall": -0.1232,
+    "swing": 0.0875,
+    "turnover": 2.9531,
+    "invested": 0.5977,
+    "cost": 0.0048,
+    "names": 319.5361,
+    "lead": -0.127
+   }
+  },
+  "recent, next open": {
+   "market": {
+    "sharpe": 0.6784,
+    "cagr": 0.136,
+    "fall": -0.2126,
+    "swing": 0.1609,
+    "turnover": 0.8946,
+    "invested": 0.9994,
+    "cost": 0.0009,
+    "names": 503.5
+   },
+   "calm": {
+    "sharpe": 0.3563,
+    "cagr": 0.0661,
+    "fall": -0.1546,
+    "swing": 0.1081,
+    "turnover": 5.0391,
+    "invested": 0.8991,
+    "cost": 0.0051,
+    "names": 20.0,
+    "lead": -0.322
+   },
+   "low beta": {
+    "sharpe": 0.42,
+    "cagr": 0.0733,
+    "fall": -0.1149,
+    "swing": 0.1078,
+    "turnover": 4.654,
+    "invested": 0.91,
+    "cost": 0.0047,
+    "names": 49.9974,
+    "lead": -0.258
+   },
+   "no lottery": {
+    "sharpe": 0.412,
+    "cagr": 0.0728,
+    "fall": -0.1539,
+    "swing": 0.1087,
+    "turnover": 18.8538,
+    "invested": 0.9083,
+    "cost": 0.0189,
+    "names": 49.9923,
+    "lead": -0.266
+   },
+   "calm winners": {
+    "sharpe": 0.4174,
+    "cagr": 0.0781,
+    "fall": -0.1994,
+    "swing": 0.1232,
+    "turnover": 5.5236,
+    "invested": 0.8987,
+    "cost": 0.0057,
+    "names": 49.9736,
+    "lead": -0.261
+   },
+   "sell in May": {
+    "sharpe": 0.6102,
+    "cagr": 0.1032,
+    "fall": -0.1767,
+    "swing": 0.1218,
+    "turnover": 2.6025,
+    "invested": 0.5023,
+    "cost": 0.0026,
+    "names": 434.4314,
+    "lead": -0.068
+   },
+   "share trend": {
+    "sharpe": 0.5736,
+    "cagr": 0.0804,
+    "fall": -0.12,
+    "swing": 0.0869,
+    "turnover": 2.9446,
+    "invested": 0.5977,
+    "cost": 0.003,
+    "names": 319.5361,
+    "lead": -0.105
+   }
+  }
+ },
+ "elsewhere": {
+  "dev": {
+   "market": {
+    "sharpe": 0.5563,
+    "cagr": 0.0878,
+    "fall": -0.5652
+   },
+   "calm": {
+    "sharpe": 1.1187,
+    "cagr": 0.0955,
+    "fall": -0.147
+   },
+   "low beta": {
+    "sharpe": 0.9833,
+    "cagr": 0.0869,
+    "fall": -0.1729
+   },
+   "no lottery": {
+    "sharpe": 0.8741,
+    "cagr": 0.0875,
+    "fall": -0.3172
+   },
+   "calm winners": {
+    "sharpe": 1.3155,
+    "cagr": 0.1627,
+    "fall": -0.1938
+   },
+   "sell in May": {
+    "sharpe": 0.0987,
+    "cagr": 0.0044,
+    "fall": -0.3839
+   },
+   "share trend": {
+    "sharpe": 0.5338,
+    "cagr": 0.0454,
+    "fall": -0.2619
+   }
+  },
+  "old_india": {
+   "market": {
+    "sharpe": 0.5997,
+    "cagr": 0.1351,
+    "fall": -0.7174
+   },
+   "calm": {
+    "sharpe": 0.8604,
+    "cagr": 0.1074,
+    "fall": -0.3447
+   },
+   "low beta": {
+    "sharpe": 0.9899,
+    "cagr": 0.1268,
+    "fall": -0.3285
+   },
+   "no lottery": {
+    "sharpe": 0.5436,
+    "cagr": 0.0691,
+    "fall": -0.408
+   },
+   "calm winners": {
+    "sharpe": 1.1663,
+    "cagr": 0.1786,
+    "fall": -0.329
+   },
+   "sell in May": {
+    "sharpe": 0.453,
+    "cagr": 0.0664,
+    "fall": -0.4599
+   },
+   "share trend": {
+    "sharpe": 0.5937,
+    "cagr": 0.0574,
+    "fall": -0.2931
+   }
+  },
+  "london": {
+   "market": {
+    "sharpe": 0.6349,
+    "cagr": 0.1036,
+    "fall": -0.4905
+   },
+   "calm": {
+    "sharpe": 0.7931,
+    "cagr": 0.0806,
+    "fall": -0.2087
+   },
+   "low beta": {
+    "sharpe": 0.93,
+    "cagr": 0.0959,
+    "fall": -0.2428
+   },
+   "no lottery": {
+    "sharpe": 0.2818,
+    "cagr": 0.0254,
+    "fall": -0.3162
+   },
+   "calm winners": {
+    "sharpe": 0.732,
+    "cagr": 0.0788,
+    "fall": -0.2216
+   },
+   "sell in May": {
+    "sharpe": 0.6991,
+    "cagr": 0.0833,
+    "fall": -0.3511
+   },
+   "share trend": {
+    "sharpe": 0.7155,
+    "cagr": 0.0607,
+    "fall": -0.1738
+   }
+  },
+  "china": {
+   "market": {
+    "sharpe": 0.102,
+    "cagr": -0.011,
+    "fall": -0.7861
+   },
+   "calm": {
+    "sharpe": 0.6152,
+    "cagr": 0.0703,
+    "fall": -0.3469
+   },
+   "low beta": {
+    "sharpe": 0.3871,
+    "cagr": 0.0429,
+    "fall": -0.4475
+   },
+   "no lottery": {
+    "sharpe": 0.2662,
+    "cagr": 0.0264,
+    "fall": -0.4493
+   },
+   "calm winners": {
+    "sharpe": 0.5515,
+    "cagr": 0.0725,
+    "fall": -0.3902
+   },
+   "sell in May": {
+    "sharpe": 0.3295,
+    "cagr": 0.047,
+    "fall": -0.6371
+   },
+   "share trend": {
+    "sharpe": 0.3207,
+    "cagr": 0.0293,
+    "fall": -0.3946
+   }
+  }
+ }
+}

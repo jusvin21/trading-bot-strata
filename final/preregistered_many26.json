@@ -1,0 +1,497 @@
+{
+ "hash": "46f7c68a83f0",
+ "library": "d542c1a5a0fe",
+ "plan": {
+  "question": "Which different ways to run money work on US shares, on years this project never looked at?",
+  "data": "S&P 500 members of each day, dead companies included (github.com/Johnbrick123/sp500-data). Fill = next day's close.",
+  "windows": {
+   "old": [
+    "1973-03-01",
+    "2000-12-31"
+   ],
+   "practice": [
+    "2001-03-01",
+    "2020-10-31"
+   ],
+   "recent": [
+    "2020-11-01",
+    "2026-12-31"
+   ]
+  },
+  "calendars": [
+   0,
+   6,
+   11,
+   17
+  ],
+  "daily_rules_run_once": [
+   "dips",
+   "breakout",
+   "turn of month",
+   "sell in May"
+  ],
+  "costs_each_side": {
+   "commission": 0.0005,
+   "slippage": 0.0005
+  },
+  "cash": "US T-bill rate",
+  "yardstick": "all members, equal money, topped up monthly, same costs",
+  "field": {
+   "momentum": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 189
+     },
+     {
+      "look": 315
+     }
+    ]
+   ],
+   "near its high": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 189
+     },
+     {
+      "look": 315
+     }
+    ]
+   ],
+   "calm": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 126
+     },
+     {
+      "look": 504
+     }
+    ]
+   ],
+   "low beta": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 126
+     },
+     {
+      "look": 504
+     }
+    ]
+   ],
+   "calm winners": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 189
+     },
+     {
+      "look": 315
+     }
+    ]
+   ],
+   "old losers": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 756
+     },
+     {
+      "look": 1008
+     }
+    ]
+   ],
+   "same month": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 3
+     },
+     {
+      "look": 4
+     }
+    ]
+   ],
+   "no lottery": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 10
+     },
+     {
+      "look": 42
+     }
+    ]
+   ],
+   "month losers": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 15
+     },
+     {
+      "look": 30
+     }
+    ]
+   ],
+   "week losers": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 3
+     },
+     {
+      "look": 10
+     }
+    ]
+   ],
+   "learner": [
+    {},
+    {
+     "20 shares": {
+      "top": 20
+     },
+     "100 shares": {
+      "top": 100
+     },
+     "sell later": {
+      "keep": 1.75
+     },
+     "calmer shares get more": {
+      "calm_sizes": true
+     },
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "months": 60
+     },
+     {
+      "penalty": 0.5
+     }
+    ]
+   ],
+   "version 2": [
+    {},
+    {},
+    [
+     {
+      "top": 15
+     },
+     {
+      "top": 30
+     }
+    ]
+   ],
+   "dips": [
+    {},
+    {
+     "10 places": {
+      "slots": 10
+     },
+     "40 places": {
+      "slots": 40
+     },
+     "deeper dip": {
+      "below": 5.0
+     },
+     "wait longer": {
+      "leave": 10
+     }
+    },
+    [
+     {
+      "below": 7.0
+     },
+     {
+      "below": 15.0
+     },
+     {
+      "trend": 150
+     }
+    ]
+   ],
+   "breakout": [
+    {},
+    {
+     "20 places": {
+      "slots": 20
+     },
+     "100 places": {
+      "slots": 100
+     },
+     "one-year high": {
+      "high": 252
+     },
+     "slower exit": {
+      "low": 100
+     }
+    },
+    [
+     {
+      "high": 70
+     },
+     {
+      "high": 150
+     }
+    ]
+   ],
+   "trend switch": [
+    {},
+    {},
+    [
+     {
+      "days": 150
+     },
+     {
+      "days": 250
+     }
+    ]
+   ],
+   "share trend": [
+    {},
+    {
+     "brakes": {
+      "brakes": true
+     }
+    },
+    [
+     {
+      "look": 189
+     },
+     {
+      "look": 315
+     }
+    ]
+   ],
+   "calm market": [
+    {},
+    {
+     "lower limit": {
+      "target": 0.1
+     }
+    },
+    [
+     {
+      "target": 0.12
+     },
+     {
+      "target": 0.18
+     }
+    ]
+   ],
+   "turn of month": [
+    {},
+    {},
+    [
+     {
+      "after": 2
+     },
+     {
+      "after": 4
+     }
+    ]
+   ],
+   "sell in May": [
+    {},
+    {},
+    []
+   ]
+  },
+  "loop": "practice years only. Each strategy starts from its textbook numbers. Up to 2 rounds; per round the change with the highest Sharpe gain is kept if: gain at least +0.03, better on 3 of 4 calendars, yearly return not lower by more than 2 points, worst fall not deeper by more than 2 points.",
+  "finalists": "in practice: Sharpe at least 0.05 above the yardstick, above it on 3 of 4 calendars, in 2 of 3 equal parts of the years, and with every neighbouring number. Ordered by Sharpe. A strategy whose daily lead over the yardstick moves more than 0.8 together with a higher-ranked one is skipped. At most 8.",
+  "exam_marks": "in each exam window: Sharpe above the yardstick; above it on 3 of 4 calendars; and a higher yearly return OR a worst fall at least one quarter smaller.",
+  "verdict": "both windows = held up; one = half; none = failed. The report shows five: first 'held up', then 'half', each in practice order. Failures are named too.",
+  "luck": "block bootstrap of the Sharpe lead over both exam windows together, corrected for the number of finalists (Holm)",
+  "team": "equal money in the finalists that enter the exam, reported as one extra line",
+  "known_weakness": "Most of these ideas were discovered on US data from 1926-2000, so 1973-2000 is new to this project but not to the authors. Nov 2020 - Dec 2026 is after every paper used here. It is only 6 years long.",
+  "never": "No India data is used to choose anything. Nov 2021 - Nov 2026 India is not run. The live paper test is not changed."
+ },
+ "registered_at": "2026-12-23T03:02:53+00:00",
+ "amendment": {
+  "hash": "70963930d91f",
+  "library": "651ad6f5fbfd",
+  "text": {
+   "when": "after the practice loop, before any exam year was loaded",
+   "why": "The twin rule compared daily leads over the yardstick. Every strategy with brakes holds less in shares, so all their leads move together whatever shares they pick. The rule left 2 finalists out of 6 qualifiers.",
+   "change": "All 6 qualifiers enter the exam, in practice order. The luck test is corrected for 6. Four of them (calm, low beta, no lottery, calm winners) are relatives, and the report must say so.",
+   "for_information_only": "The other 13 strategies, and the yardstick with the same brakes, also run on the exam years as reference. They have no verdict and cannot enter the five.",
+   "unchanged": "windows, costs, settings, exam marks, verdict rule"
+  },
+  "registered_at": "2026-12-23T03:11:39+00:00"
+ }
+}

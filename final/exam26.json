@@ -1,0 +1,719 @@
+{
+ "plan_hash": "46f7c68a83f0",
+ "amendment_hash": "70963930d91f",
+ "finalists": [
+  "calm",
+  "low beta",
+  "no lottery",
+  "calm winners",
+  "sell in May",
+  "share trend"
+ ],
+ "windows": {
+  "old": {
+   "market": {
+    "sharpe": 0.5819,
+    "cagr": 0.1515,
+    "fall": -0.4056,
+    "swing": 0.1467,
+    "turnover": 0.9117,
+    "invested": 0.9998,
+    "cost": 0.0008,
+    "names": 500.0
+   },
+   "calm": {
+    "sharpe": 0.6219,
+    "cagr": 0.1286,
+    "fall": -0.2224,
+    "swing": 0.0949,
+    "turnover": 3.5866,
+    "invested": 0.8657,
+    "cost": 0.0039,
+    "names": 19.9971,
+    "lead": 0.04,
+    "calendars_won": 4,
+    "thirds": [
+     -0.331,
+     0.243,
+     -0.042
+    ],
+    "marks": {
+     "sharpe": true,
+     "calendars": true,
+     "useful": true
+    },
+    "pass": true
+   },
+   "low beta": {
+    "sharpe": 0.5998,
+    "cagr": 0.1229,
+    "fall": -0.2813,
+    "swing": 0.089,
+    "turnover": 5.0774,
+    "invested": 0.8731,
+    "cost": 0.0049,
+    "names": 49.9783,
+    "lead": 0.018,
+    "calendars_won": 3,
+    "thirds": [
+     0.117,
+     0.118,
+     -0.264
+    ],
+    "marks": {
+     "sharpe": true,
+     "calendars": true,
+     "useful": true
+    },
+    "pass": true
+   },
+   "no lottery": {
+    "sharpe": 0.5971,
+    "cagr": 0.1275,
+    "fall": -0.278,
+    "swing": 0.0974,
+    "turnover": 17.3774,
+    "invested": 0.8689,
+    "cost": 0.0169,
+    "names": 49.967,
+    "lead": 0.015,
+    "calendars_won": 2,
+    "thirds": [
+     -0.191,
+     0.203,
+     -0.116
+    ],
+    "marks": {
+     "sharpe": true,
+     "calendars": false,
+     "useful": true
+    },
+    "pass": false
+   },
+   "calm winners": {
+    "sharpe": 0.7682,
+    "cagr": 0.1629,
+    "fall": -0.2928,
+    "swing": 0.1192,
+    "turnover": 5.2478,
+    "invested": 0.8688,
+    "cost": 0.0051,
+    "names": 49.9809,
+    "lead": 0.186,
+    "calendars_won": 4,
+    "thirds": [
+     0.23,
+     0.23,
+     0.044
+    ],
+    "marks": {
+     "sharpe": true,
+     "calendars": true,
+     "useful": true
+    },
+    "pass": true
+   },
+   "sell in May": {
+    "sharpe": 0.8302,
+    "cagr": 0.1546,
+    "fall": -0.2465,
+    "swing": 0.0989,
+    "turnover": 2.4976,
+    "invested": 0.4893,
+    "cost": 0.0024,
+    "names": 434.9776,
+    "lead": 0.248,
+    "calendars_won": 4,
+    "thirds": [
+     0.346,
+     0.383,
+     0.019
+    ],
+    "marks": {
+     "sharpe": true,
+     "calendars": true,
+     "useful": true
+    },
+    "pass": true
+   },
+   "share trend": {
+    "sharpe": 0.5411,
+    "cagr": 0.1171,
+    "fall": -0.2891,
+    "swing": 0.0891,
+    "turnover": 2.5339,
+    "invested": 0.5898,
+    "cost": 0.0025,
+    "names": 322.6028,
+    "lead": -0.041,
+    "calendars_won": 0,
+    "thirds": [
+     0.084,
+     -0.141,
+     -0.081
+    ],
+    "marks": {
+     "sharpe": false,
+     "calendars": false,
+     "useful": true
+    },
+    "pass": false
+   },
+   "team": {
+    "sharpe": 0.7691,
+    "cagr": 0.1369,
+    "fall": -0.2238,
+    "swing": 0.085
+   }
+  },
+  "recent": {
+   "market": {
+    "sharpe": 0.6707,
+    "cagr": 0.1346,
+    "fall": -0.2129,
+    "swing": 0.1609,
+    "turnover": 0.8942,
+    "invested": 0.9994,
+    "cost": 0.0009,
+    "names": 503.5
+   },
+   "calm": {
+    "sharpe": 0.3328,
+    "cagr": 0.0636,
+    "fall": -0.1589,
+    "swing": 0.1085,
+    "turnover": 5.0475,
+    "invested": 0.8991,
+    "cost": 0.0051,
+    "names": 20.0,
+    "lead": -0.338,
+    "calendars_won": 0,
+    "thirds": [
+     -0.144,
+     -0.402,
+     -0.391
+    ],
+    "marks": {
+     "sharpe": false,
+     "calendars": false,
+     "useful": true
+    },
+    "pass": false
+   },
+   "low beta": {
+    "sharpe": 0.4024,
+    "cagr": 0.0714,
+    "fall": -0.1193,
+    "swing": 0.108,
+    "turnover": 4.6627,
+    "invested": 0.91,
+    "cost": 0.0047,
+    "names": 49.9974,
+    "lead": -0.268,
+    "calendars_won": 0,
+    "thirds": [
+     -0.229,
+     -0.2,
+     -0.275
+    ],
+    "marks": {
+     "sharpe": false,
+     "calendars": false,
+     "useful": true
+    },
+    "pass": false
+   },
+   "no lottery": {
+    "sharpe": 0.344,
+    "cagr": 0.0651,
+    "fall": -0.1602,
+    "swing": 0.1094,
+    "turnover": 18.8546,
+    "invested": 0.9082,
+    "cost": 0.0188,
+    "names": 49.9923,
+    "lead": -0.327,
+    "calendars_won": 0,
+    "thirds": [
+     -0.016,
+     -0.27,
+     -0.595
+    ],
+    "marks": {
+     "sharpe": false,
+     "calendars": false,
+     "useful": false
+    },
+    "pass": false
+   },
+   "calm winners": {
+    "sharpe": 0.3999,
+    "cagr": 0.0761,
+    "fall": -0.1998,
+    "swing": 0.1242,
+    "turnover": 5.5289,
+    "invested": 0.8986,
+    "cost": 0.0057,
+    "names": 49.9736,
+    "lead": -0.271,
+    "calendars_won": 0,
+    "thirds": [
+     -0.573,
+     0.237,
+     -0.333
+    ],
+    "marks": {
+     "sharpe": false,
+     "calendars": false,
+     "useful": false
+    },
+    "pass": false
+   },
+   "sell in May": {
+    "sharpe": 0.5986,
+    "cagr": 0.1021,
+    "fall": -0.1765,
+    "swing": 0.1227,
+    "turnover": 2.61,
+    "invested": 0.5023,
+    "cost": 0.0026,
+    "names": 434.4314,
+    "lead": -0.072,
+    "calendars_won": 0,
+    "thirds": [
+     0.232,
+     0.202,
+     -0.554
+    ],
+    "marks": {
+     "sharpe": false,
+     "calendars": false,
+     "useful": false
+    },
+    "pass": false
+   },
+   "share trend": {
+    "sharpe": 0.5606,
+    "cagr": 0.0795,
+    "fall": -0.1215,
+    "swing": 0.0875,
+    "turnover": 2.952,
+    "invested": 0.5977,
+    "cost": 0.003,
+    "names": 319.5361,
+    "lead": -0.11,
+    "calendars_won": 0,
+    "thirds": [
+     -0.169,
+     0.133,
+     -0.196
+    ],
+    "marks": {
+     "sharpe": false,
+     "calendars": false,
+     "useful": true
+    },
+    "pass": false
+   },
+   "team": {
+    "sharpe": 0.5323,
+    "cagr": 0.0784,
+    "fall": -0.1148,
+    "swing": 0.0907
+   }
+  }
+ },
+ "reference": {
+  "old": {
+   "momentum": {
+    "sharpe": 0.6939,
+    "cagr": 0.1805,
+    "fall": -0.4085,
+    "swing": 0.1625,
+    "turnover": 7.1858,
+    "invested": 0.9987,
+    "cost": 0.0073,
+    "names": 100.0,
+    "lead": 0.112
+   },
+   "near its high": {
+    "sharpe": 0.3433,
+    "cagr": 0.1049,
+    "fall": -0.3224,
+    "swing": 0.1169,
+    "turnover": 12.8531,
+    "invested": 0.8571,
+    "cost": 0.0123,
+    "names": 99.9264,
+    "lead": -0.239
+   },
+   "old losers": {
+    "sharpe": 0.593,
+    "cagr": 0.1611,
+    "fall": -0.4305,
+    "swing": 0.162,
+    "turnover": 3.5987,
+    "invested": 0.9997,
+    "cost": 0.0035,
+    "names": 100.0,
+    "lead": 0.011
+   },
+   "same month": {
+    "sharpe": 0.6946,
+    "cagr": 0.1921,
+    "fall": -0.4126,
+    "swing": 0.1807,
+    "turnover": 20.3458,
+    "invested": 0.9995,
+    "cost": 0.0206,
+    "names": 50.0,
+    "lead": 0.113
+   },
+   "month losers": {
+    "sharpe": 0.5723,
+    "cagr": 0.1408,
+    "fall": -0.3015,
+    "swing": 0.1284,
+    "turnover": 17.8602,
+    "invested": 0.846,
+    "cost": 0.0176,
+    "names": 99.9826,
+    "lead": -0.01
+   },
+   "week losers": {
+    "sharpe": 1.017,
+    "cagr": 0.2586,
+    "fall": -0.3689,
+    "swing": 0.176,
+    "turnover": 67.9828,
+    "invested": 0.9997,
+    "cost": 0.069,
+    "names": 100.0,
+    "lead": 0.435
+   },
+   "learner": {
+    "sharpe": 0.8437,
+    "cagr": 0.194,
+    "fall": -0.3573,
+    "swing": 0.1436,
+    "turnover": 16.138,
+    "invested": 0.9994,
+    "cost": 0.0165,
+    "names": 100.0,
+    "lead": 0.262
+   },
+   "version 2": {
+    "sharpe": 0.6884,
+    "cagr": 0.1622,
+    "fall": -0.3377,
+    "swing": 0.1351,
+    "turnover": 7.8337,
+    "invested": 0.8228,
+    "cost": 0.008,
+    "names": 27.9306,
+    "lead": 0.107
+   },
+   "dips": {
+    "sharpe": 1.2126,
+    "cagr": 0.2641,
+    "fall": -0.3426,
+    "swing": 0.1475,
+    "turnover": 71.5956,
+    "invested": 0.9065,
+    "cost": 0.0701,
+    "names": 18.4729,
+    "lead": 0.631
+   },
+   "breakout": {
+    "sharpe": 0.422,
+    "cagr": 0.122,
+    "fall": -0.3178,
+    "swing": 0.138,
+    "turnover": 7.7284,
+    "invested": 0.923,
+    "cost": 0.0072,
+    "names": 89.652,
+    "lead": -0.16
+   },
+   "trend switch": {
+    "sharpe": 0.4002,
+    "cagr": 0.1137,
+    "fall": -0.3416,
+    "swing": 0.1214,
+    "turnover": 2.2293,
+    "invested": 0.781,
+    "cost": 0.0022,
+    "names": 390.2181,
+    "lead": -0.182
+   },
+   "calm market": {
+    "sharpe": 0.5338,
+    "cagr": 0.135,
+    "fall": -0.3607,
+    "swing": 0.128,
+    "turnover": 1.2533,
+    "invested": 0.9195,
+    "cost": 0.0012,
+    "names": 500.0,
+    "lead": -0.048
+   },
+   "turn of month": {
+    "sharpe": 0.7722,
+    "cagr": 0.121,
+    "fall": -0.1335,
+    "swing": 0.0645,
+    "turnover": 23.8657,
+    "invested": 0.1897,
+    "cost": 0.0239,
+    "names": 250.0,
+    "lead": 0.19
+   },
+   "market with brakes": {
+    "sharpe": 0.5972,
+    "cagr": 0.1389,
+    "fall": -0.2898,
+    "swing": 0.1182,
+    "turnover": 2.2225,
+    "invested": 0.8613,
+    "cost": 0.0021,
+    "names": 499.8483,
+    "lead": 0.015
+   }
+  },
+  "recent": {
+   "momentum": {
+    "sharpe": 0.5616,
+    "cagr": 0.1201,
+    "fall": -0.1924,
+    "swing": 0.1729,
+    "turnover": 7.3476,
+    "invested": 0.9994,
+    "cost": 0.0074,
+    "names": 100.0,
+    "lead": -0.109
+   },
+   "near its high": {
+    "sharpe": 0.396,
+    "cagr": 0.0739,
+    "fall": -0.1535,
+    "swing": 0.1185,
+    "turnover": 13.183,
+    "invested": 0.8848,
+    "cost": 0.0132,
+    "names": 99.9777,
+    "lead": -0.275
+   },
+   "old losers": {
+    "sharpe": 0.7672,
+    "cagr": 0.1693,
+    "fall": -0.2168,
+    "swing": 0.1855,
+    "turnover": 3.6691,
+    "invested": 0.9994,
+    "cost": 0.0037,
+    "names": 100.0,
+    "lead": 0.096
+   },
+   "same month": {
+    "sharpe": 0.4423,
+    "cagr": 0.1082,
+    "fall": -0.3159,
+    "swing": 0.2125,
+    "turnover": 20.5251,
+    "invested": 0.9994,
+    "cost": 0.0206,
+    "names": 50.0,
+    "lead": -0.228
+   },
+   "month losers": {
+    "sharpe": 0.4837,
+    "cagr": 0.0979,
+    "fall": -0.2109,
+    "swing": 0.1518,
+    "turnover": 17.9724,
+    "invested": 0.8369,
+    "cost": 0.0179,
+    "names": 99.9696,
+    "lead": -0.187
+   },
+   "week losers": {
+    "sharpe": 0.3901,
+    "cagr": 0.0964,
+    "fall": -0.2515,
+    "swing": 0.2136,
+    "turnover": 67.2609,
+    "invested": 0.9993,
+    "cost": 0.0672,
+    "names": 100.0,
+    "lead": -0.281
+   },
+   "learner": {
+    "sharpe": 0.401,
+    "cagr": 0.0973,
+    "fall": -0.2989,
+    "swing": 0.2073,
+    "turnover": 14.6137,
+    "invested": 0.9994,
+    "cost": 0.0146,
+    "names": 100.0,
+    "lead": -0.27
+   },
+   "version 2": {
+    "sharpe": 0.4599,
+    "cagr": 0.0977,
+    "fall": -0.1861,
+    "swing": 0.1635,
+    "turnover": 8.3746,
+    "invested": 0.8168,
+    "cost": 0.0086,
+    "names": 28.2002,
+    "lead": -0.211
+   },
+   "dips": {
+    "sharpe": 0.2733,
+    "cagr": 0.0653,
+    "fall": -0.193,
+    "swing": 0.1693,
+    "turnover": 63.6676,
+    "invested": 0.8855,
+    "cost": 0.0633,
+    "names": 17.8096,
+    "lead": -0.397
+   },
+   "breakout": {
+    "sharpe": 0.3495,
+    "cagr": 0.0767,
+    "fall": -0.2346,
+    "swing": 0.1577,
+    "turnover": 7.9585,
+    "invested": 0.9606,
+    "cost": 0.0079,
+    "names": 93.6235,
+    "lead": -0.321
+   },
+   "trend switch": {
+    "sharpe": 0.5685,
+    "cagr": 0.1006,
+    "fall": -0.217,
+    "swing": 0.128,
+    "turnover": 2.1739,
+    "invested": 0.8396,
+    "cost": 0.0023,
+    "names": 424.074,
+    "lead": -0.102
+   },
+   "calm market": {
+    "sharpe": 0.6136,
+    "cagr": 0.1084,
+    "fall": -0.1643,
+    "swing": 0.1306,
+    "turnover": 1.2941,
+    "invested": 0.8595,
+    "cost": 0.0013,
+    "names": 503.5,
+    "lead": -0.057
+   },
+   "turn of month": {
+    "sharpe": -0.027,
+    "cagr": 0.0273,
+    "fall": -0.1187,
+    "swing": 0.0698,
+    "turnover": 24.2194,
+    "invested": 0.1901,
+    "cost": 0.0242,
+    "names": 251.75,
+    "lead": -0.698
+   },
+   "market with brakes": {
+    "sharpe": 0.6078,
+    "cagr": 0.1074,
+    "fall": -0.1864,
+    "swing": 0.1305,
+    "turnover": 2.629,
+    "invested": 0.8868,
+    "cost": 0.0028,
+    "names": 503.4065,
+    "lead": -0.063
+   }
+  }
+ },
+ "luck": {
+  "calm": {
+   "lead_both": -0.032,
+   "range_90": [
+    -0.333,
+    0.25
+   ],
+   "p": 0.572,
+   "p_corrected": 1.0
+  },
+  "low beta": {
+   "lead_both": -0.038,
+   "range_90": [
+    -0.264,
+    0.197
+   ],
+   "p": 0.6155,
+   "p_corrected": 1.0
+  },
+  "no lottery": {
+   "lead_both": -0.036,
+   "range_90": [
+    -0.204,
+    0.14
+   ],
+   "p": 0.63875,
+   "p_corrected": 1.0
+  },
+  "calm winners": {
+   "lead_both": 0.106,
+   "range_90": [
+    -0.076,
+    0.282
+   ],
+   "p": 0.169,
+   "p_corrected": 0.845
+  },
+  "sell in May": {
+   "lead_both": 0.179,
+   "range_90": [
+    -0.091,
+    0.444
+   ],
+   "p": 0.14025,
+   "p_corrected": 0.8415
+  },
+  "share trend": {
+   "lead_both": -0.052,
+   "range_90": [
+    -0.227,
+    0.135
+   ],
+   "p": 0.665,
+   "p_corrected": 1.0
+  },
+  "team": {
+   "lead_both": 0.125,
+   "range_90": [
+    -0.029,
+    0.281
+   ],
+   "p": 0.09725
+  }
+ },
+ "verdict": {
+  "calm": "half",
+  "low beta": "half",
+  "no lottery": "failed",
+  "calm winners": "half",
+  "sell in May": "half",
+  "share trend": "failed"
+ },
+ "report_five": [
+  "calm",
+  "low beta",
+  "calm winners",
+  "sell in May",
+  "no lottery"
+ ]
+}

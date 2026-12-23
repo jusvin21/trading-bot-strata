@@ -387,3 +387,19 @@ The Day 5–6 bot **lost 2.8%** on the locked year (Dec 2025 – Nov 2026) **whi
 - **NSE surveillance** (`final/asm_long_term_2026-12-23.csv`): 16 of version 2's 28 current picks, about half its money, are on NSE's long-term ASM list; STLTECH, MOREPENLAB, TBZ and RAYMOND are in stage IV (100% margin, gross settlement, 5% band). No past lists are saved, so a rule for this cannot be tested yet.
 - **Stop:** US and China are now used up as well. No further tuning on any of the five data sets. The live paper books and the Nov 2021 - Nov 2026 rule are unchanged; for today's picks only holdings and brakes were read, not returns.
 - **Tests:** `tests/test_risk2.py`, 18 pass. `make_notebook_v2.py` and both demo notebooks now use version 2.
+
+## Day 26 (23 Dec 2026): 19 strategies on fresh US data (built in the cloud)
+
+- **New data** (`step26_us_data.py`): every S&P 500 member on every day since 1968, dead companies included (github.com/Johnbrick123/sp500-data). Practice: 2001 - Oct 2020. Sealed exams: 1973-2000 and Nov 2020 - 21 Dec 2026. Fills at the NEXT day's close, 0.10% a side, idle cash earns the US T-bill rate.
+- **Engine check:** our equal-money yardstick made 13.46% a year in Nov 2020 - Dec 2026; the real equal-weight fund RSP made 13.45% (daily correlation 0.996).
+- **`kit/library.py`:** 19 strategies from published research behind one switch, `make({"kind": ...}, panel)`.
+- **Practice loop** (`step26_many.py`, plan `46f7c68a83f0`, `final/practice26.json`): 161 settings, 2 rounds of changes. 6 of 19 qualified: calm, low beta, no lottery, calm winners, sell in May, share trend.
+- **Rule change, disclosed:** the registered "no twins" rule left only 2 finalists, because strategies with brakes all look alike. It was dropped before any exam year was loaded (amendment `70963930d91f`), and all 6 went in.
+- **Exam, opened once** (`final/exam26.json`): **nothing passed both windows.** 1973-2000: calm, low beta, calm winners and sell in May passed; no lottery and share trend failed. Nov 2020 - Dec 2026: all six had a lower Sharpe than the yardstick, on every calendar.
+- **Luck:** over both windows together the best lead is sell in May, p = 0.14, and 0.84 after correcting for six tries.
+- **The loop does not predict:** rank in practice against rank in the exams, over all 19: correlation -0.30 (1973-2000) and -0.04 (after 2020).
+- **What does hold:** all six had a smaller worst fall than the yardstick in both windows.
+- **Version 2 on the same data, for reference only:** 1973-2000 16.2% a year against 15.2%, Sharpe +0.11. Nov 2020 - Dec 2026 9.8% against 13.5%, Sharpe -0.21.
+- **Elsewhere, no choice made on it** (`final/extras26.json`): calm winners made 16.3% a year, worst fall -19.4%, in India 2015 - Oct 2021 (yardstick 8.8%, -56.5%) and 17.9%, -32.9%, in India 1998-2013 (13.5%, -71.7%). London 7.9%, -22.2% (10.4%, -49.0%). China 7.3%, -39.0% (-1.1%, -78.6%). Warning: the brakes were designed on those Indian years, and a different "momentum + calm" recipe found no edge on Jan 2023 - Nov 2026 (Day 15).
+- **Stop:** the US years 1973-2026 are used up. No further tuning on them. The live paper books and the Nov 2021 - Nov 2026 India rule are unchanged.
+- **Tests:** `tests/test_library.py`, 59 pass. The US tables (`data/us26/`, 480 MB) stay out of the project folder; `step26_us_data.py` rebuilds them.
