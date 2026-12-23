@@ -44,17 +44,32 @@ def _alive(v):
 
 
 class BuyAndHold:
+    """Buys every asset once, the same money in each, and never trades again. An asset that had no price on the first day (a holiday row, a halt)
+    is bought at the next chance: otherwise the benchmark sits in cash for years and every strategy looks better than it is."""
     name = "Buy and hold"
 
-    def __init__(self):
-        self.w = None
+    def __init__(self, tries=12):
+        self.w, self.tries = None, tries
 
     def weights(self, v):
         if self.w is None:                         # decided once, on the first signal day
             a = _alive(v)
-            self.w = a / max(a.sum(), 1)
+            self.w, self.at = a / max(a.sum(), 1), v.i
+            self.paid = np.full(v.n, np.nan)
             return self.w
-        return None                                # never trade again (engine: None = no change)
+        if self.tries == 0:
+            return None                            # never trade again (engine: None = no change)
+        o = v.open[self.at + 1]                    # the open at which the last order was filled, or not
+        new = (self.w > 0) & ~np.isfinite(self.paid) & np.isfinite(o) & (o > 0)
+        self.paid[new] = o[new]
+        have, now = np.isfinite(self.paid), np.isfinite(v.close[-1])
+        late = (self.w > 0) & ~have
+        self.tries = self.tries - 1 if late.any() else 0
+        if self.tries == 0 or not (late & now).any() or not now[have].all():
+            return None
+        self.at = v.i
+        worth = np.where(have, self.w * v.close[-1] / np.where(have, self.paid, 1), self.w)
+        return worth / worth.sum()                 # what we hold stays as it is, the late ones get the cash that waits for them
 
 
 class EqualWeight:

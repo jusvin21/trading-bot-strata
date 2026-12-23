@@ -73,6 +73,24 @@ def test_buy_and_hold_matches_price():
     assert r.equity.iloc[-1] == pytest.approx(expect, rel=1e-10)
 
 
+def test_buy_and_hold_buys_the_late_ones_too():
+    """No price on the first day must not leave the benchmark in cash: that would flatter every strategy."""
+    p = fake_panel(4, 300)
+    o = p.open.copy()
+    o.iloc[1] = np.nan                                              # a holiday row right after the first decision
+    r = backtest(Panel(p.close, o), BuyAndHold(), costs=ZERO, freq="M")
+    assert r.exposure.iloc[-1] == pytest.approx(1) and (r.traded > 0).sum() == 1
+    o = p.open.copy()
+    o.iloc[1, 2] = np.nan                                           # one asset only
+    c = p.close.copy()
+    c.iloc[200:, 3] = np.nan                                        # and another one leaves the exchange later
+    r = backtest(Panel(c, o), BuyAndHold(), capital=1.0, costs=ZERO, freq="M")
+    late = int(np.flatnonzero(r.traded.to_numpy() > 0)[1])
+    assert late < 40 and r.traded.iloc[late + 1:].sum() == 0 and r.exposure.iloc[-1] == pytest.approx(1)
+    first = .25 * (c.iloc[late] / o.iloc[1]).iloc[[0, 1, 3]].sum()  # what the three early ones are worth when the fourth is bought
+    assert r.traded.iloc[late] == pytest.approx(.25, rel=.05) and r.equity.iloc[late] == pytest.approx(first + .25, rel=.02)
+
+
 def test_loader_layouts(tmp_path):
     p = fake_panel(3, 50)
     long_rows = []

@@ -141,6 +141,27 @@ def test_it_stops_instead_of_guessing():
     print("PASS files: broken dates raise an error, a footer line is left out and reported")
 
 
+def test_holiday_rows_are_left_out(tmp_path):
+    """Yahoo writes a line for some holidays: yesterday's close and no opening price. Orders for that day would be lost."""
+    d = pd.bdate_range("2020-01-01", periods=60)
+    rng = np.random.default_rng(0)
+    rows = []
+    for a in ("AAA", "BBB"):
+        c = 100 * np.exp(np.cumsum(rng.normal(0, .01, 60)))
+        o = c * .999
+        for i, day in enumerate(d):
+            hol = i in (20, 41)
+            rows.append((day.strftime("%Y-%m-%d"), a, "" if hol else round(o[i], 2), round(c[i - 1] if hol else c[i], 2)))
+    f = tmp_path / "long.csv"
+    pd.DataFrame(rows, columns=["Date", "Symbol", "Open", "Close"]).to_csv(f, index=False)
+    p = load(f)
+    assert len(p.days) == 58 and d[20] not in p.days and any("holiday rows" in n for n in p.notes)
+    x = pd.read_csv(f)
+    x.loc[x.Date == d[30].strftime("%Y-%m-%d"), "Open"] = np.nan                               # no open, but the price moved: a gap in the file, the day stays
+    x.to_csv(f, index=False)
+    assert d[30] in load(f).days
+
+
 if __name__ == "__main__":
     test_every_way_to_write_a_date()
     test_layouts()

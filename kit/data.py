@@ -274,6 +274,12 @@ def load(path) -> Panel:
         opn = close.shift(1)
         notes.append("No open prices: trades are filled at the previous close (stated in the results).")
     opn = opn.reindex(index=idx, columns=close.columns)
+    quiet = ~(opn > 0).any(axis=1) & (close.ffill().diff().abs().sum(axis=1) == 0)          # nobody has an opening price and no close moved: a holiday row
+    if len(quiet):
+        quiet.iloc[0] = False
+    if 0 < quiet.sum() < len(quiet) / 2:
+        notes.append(f"{int(quiet.sum())} days on which nothing was traded were left out (holiday rows), the first on {quiet.idxmax().date()}.")
+        close, opn, idx = close[~quiet], opn[~quiet], idx[~quiet]
     get = lambda k: wide[k].reindex(index=idx, columns=close.columns) if k in wide and not wide[k].empty else None  # noqa: E731
     return Panel(close=close, open=opn, high=get("high"), low=get("low"), volume=get("volume"), notes=notes)
 
