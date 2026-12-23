@@ -622,7 +622,7 @@ def glossary():
 # page stays responsive, and the page polls /status until it is done.
 import threading  # noqa: E402
 
-from bot import briefing  # noqa: E402
+from bot import briefing, runlock  # noqa: E402
 
 _brief = {"running": False, "error": None, "started": None}
 _brief_lock = threading.Lock()
@@ -630,10 +630,11 @@ _brief_lock = threading.Lock()
 
 def _rebuild_briefing(update_prices: bool):
     try:
-        if update_prices:
-            from bot.data_layer import update_all
-            update_all()
-        briefing.save()
+        with runlock.run_lock():                # not while the 7 PM run is working
+            if update_prices:
+                from bot.data_layer import update_all
+                update_all()
+            briefing.save()
         _brief["error"] = None
     except Exception as e:  # shown on the page, never crashes the server
         _brief["error"] = f"{type(e).__name__}: {e}"
@@ -682,14 +683,15 @@ def _job_log(msg):
 def _run_bot(update_prices: bool):
     try:
         from bot.live import run_day
-        res = run_day(update_data=update_prices, log=_job_log)
-        _job["new_days"] = res.get("new_days", 0)
-        _job_log("Writing the founder's note...")
-        try:
-            briefing.save()
-            _job_log("Founder's note updated.")
-        except Exception as e:  # the note must never undo a trading run
-            _job_log(f"Founder's note skipped: {e}")
+        with runlock.run_lock():                # not while the 7 PM run is working
+            res = run_day(update_data=update_prices, log=_job_log)
+            _job["new_days"] = res.get("new_days", 0)
+            _job_log("Writing the founder's note...")
+            try:
+                briefing.save()
+                _job_log("Founder's note updated.")
+            except Exception as e:  # the note must never undo a trading run
+                _job_log(f"Founder's note skipped: {e}")
         _job_log("Preparing the pages with the new prices...")
         _warm()
         _job_log(f"Done. {_job['new_days']} new trading day(s) processed.")
@@ -922,9 +924,10 @@ def _update_books(log):
 def _run_reports(update: bool):
     try:
         from bot import reports
-        if update:
-            _update_books(_rep_log)
-        res = reports.build_all(log=_rep_log)
+        with runlock.run_lock():                # not while the 7 PM run is working
+            if update:
+                _update_books(_rep_log)
+            res = reports.build_all(log=_rep_log)
         _rep["day"] = res["day"]
     except Exception as e:  # shown on the page, never crashes the server
         _rep["error"] = f"{type(e).__name__}: {e}"

@@ -18,8 +18,9 @@ import sys
 from datetime import date, timedelta
 
 import config
-from bot import forward, nse_data, pit
+from bot import forward, nse_data, pit, runlock
 
+_lock = runlock.acquire(wait=runlock.SCHEDULED_WAIT)      # held until this script ends; see bot/runlock.py
 daily = "--daily" in sys.argv
 
 pre = forward.preregistration()

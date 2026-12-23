@@ -12,8 +12,9 @@ Writes, for the latest close:
 The app's Reports page lists them and has the same "Build reports" button.
 Paper-trading output of frozen research rules. Not investment advice. Nothing is sent to a broker.
 """
-from bot import reports
+from bot import reports, runlock
 
 if __name__ == "__main__":
-    res = reports.build_all()
+    with runlock.run_lock(wait=runlock.SCHEDULED_WAIT):
+        res = reports.build_all()
     print("\n".join(res["made"]))

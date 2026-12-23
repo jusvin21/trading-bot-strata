@@ -102,9 +102,19 @@ def _when(s: str):
     return d.astimezone(IST)
 
 
+def _xml(raw: bytes):
+    """Read a feed; if it is not valid XML, remove control characters and escape bare '&' and try once more."""
+    try:
+        return ET.fromstring(raw)
+    except ET.ParseError:
+        fixed = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", raw)
+        fixed = re.sub(rb"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9A-Fa-f]+);)", b"&amp;", fixed)
+        return ET.fromstring(fixed)
+
+
 def parse_feed(raw: bytes, source: str, kind: str) -> list[dict]:
     """RSS 2.0 or Atom -> [{source, kind, title, link, summary, published}] (summary only for filings)."""
-    root = ET.fromstring(raw)
+    root = _xml(raw)
     ns = {"a": "http://www.w3.org/2005/Atom"}
     items = root.findall(".//item") or root.findall(".//a:entry", ns)
     out = []
