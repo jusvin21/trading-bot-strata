@@ -20,7 +20,7 @@ import sys
 from datetime import datetime
 
 import config
-from bot import pipeline
+from bot import nse_data, pipeline
 
 LOG = config.DATA_DIR / "live" / "watchdog_log.txt"
 
@@ -62,9 +62,11 @@ def notify(title: str, text: str) -> bool:
 def check(now: datetime | None = None, quiet: bool = False) -> dict:
     now = now or datetime.now()
     expect_today = now.weekday() < 5 and now.hour >= 19      # after the 7 PM run on a weekday
+    closed = expect_today and nse_data.holiday_note(now.date()) is not None     # NSE had no new file today
     st = pipeline.status()
-    bad = problems(st, now.date().isoformat() if expect_today else None)
-    line = f"{now:%Y-%m-%d %H:%M}  " + ("OK: all steps done for " + str(st.get("newest_close")) if not bad
+    bad = problems(st, now.date().isoformat() if expect_today and not closed else None)
+    line = f"{now:%Y-%m-%d %H:%M}  " + ("OK: all steps done for " + str(st.get("newest_close"))
+                                       + (" (NSE had no new file today, as on a holiday)" if closed else "") if not bad
                                        else "PROBLEM: " + " | ".join(bad))
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8") as f:

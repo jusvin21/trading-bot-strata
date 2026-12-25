@@ -31,6 +31,24 @@ def test_no_notification_off_windows():
         assert watchdog.notify("t", "x") is False
 
 
+def test_no_alarm_on_a_holiday(tmp_path, monkeypatch):
+    """25 Dec 2026, a Friday: the run was fine, yet the pop-up said that today's data was missing."""
+    from datetime import datetime
+    from bot import nse_data
+    shown = []
+    monkeypatch.setattr(watchdog, "LOG", tmp_path / "watchdog_log.txt")
+    monkeypatch.setattr(watchdog, "notify", lambda *a: shown.append(a) or True)
+    monkeypatch.setattr(nse_data, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(watchdog.pipeline, "status", lambda: _st(ref="2026-12-24"))
+    evening = datetime(2026, 12, 25, 19, 1)
+    assert not watchdog.check(evening)["ok"] and len(shown) == 1              # no word from NSE: still an alarm
+    (tmp_path / "holiday_20261225.txt").write_text("x")
+    assert watchdog.check(evening)["ok"] and len(shown) == 1
+    assert "holiday" in watchdog.LOG.read_text(encoding="utf-8").splitlines()[-1]
+    monkeypatch.setattr(watchdog.pipeline, "status", lambda: _st(ref="2026-12-24", statuses=("done", "old")))
+    assert not watchdog.check(evening)["ok"] and len(shown) == 2              # a step that failed still alarms
+
+
 if __name__ == "__main__":
     test_quiet_when_all_done(); test_names_each_problem(); test_no_notification_off_windows()
     print("PASS watchdog")
