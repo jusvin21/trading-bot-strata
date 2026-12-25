@@ -129,6 +129,15 @@ def parse_index_close(raw: bytes) -> pd.DataFrame:
     return t
 
 
+def holiday_note(d: date, settled: bool = False):
+    """The saved note that NSE answered a request for `d` with an older file, or None.
+    On the day itself NSE may only be late, so with settled=True a note written on `d` does not count yet."""
+    f = RAW_DIR / f"holiday_{d:%Y%m%d}.txt"
+    if not f.exists() or (settled and date.fromtimestamp(f.stat().st_mtime) <= d):
+        return None
+    return f
+
+
 def fetch_day(d: date, log=None, with_index: bool = True, series: tuple = ("EQ",),
               pause: float = 0.3) -> tuple[pd.DataFrame | None, pd.DataFrame | None]:
     """Stocks and indices for one day, from the disk cache or NSE. (None, None) on holidays.
@@ -138,7 +147,7 @@ def fetch_day(d: date, log=None, with_index: bool = True, series: tuple = ("EQ",
     parts = {"dmy": dmy, "ymd": ymd, "dd": d.strftime("%d"), "mon": d.strftime("%b").upper(), "yyyy": d.strftime("%Y")}
     stocks = idx = None
     holiday = RAW_DIR / f"holiday_{ymd}.txt"
-    if holiday.exists():
+    if holiday_note(d, settled=True):        # a note written on the day itself is checked once more later
         return None, None
     f = RAW_DIR / f"bhav_{ymd}.bin"
     raw = f.read_bytes() if f.exists() else None
@@ -165,6 +174,8 @@ def fetch_day(d: date, log=None, with_index: bool = True, series: tuple = ("EQ",
             return None, None
         if fresh:
             f.write_bytes(raw)
+        if holiday.exists():                   # NSE was only late that evening: a trading day after all
+            holiday.replace(RAW_DIR / f"late_{ymd}.txt")
     if not with_index:
         return stocks, None
     fi = RAW_DIR / f"index_{ymd}.csv"

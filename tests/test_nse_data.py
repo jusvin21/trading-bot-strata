@@ -80,6 +80,35 @@ def test_holiday_and_adjusted():
     print("PASS dates: the date printed inside each file is read (so a holiday reply is refused); a steady 2x gap is explained as a split/bonus")
 
 
+def test_a_late_file_is_not_a_holiday_forever(tmp_path, monkeypatch):
+    """At 7 PM NSE may still answer with yesterday's file. That note must be checked once more on a later
+    day; a note confirmed on a later day is final and asks NSE nothing."""
+    import os
+    from datetime import date, datetime
+    from bot import nse_data
+    thu, fri, asked = date(2026, 11, 26), date(2026, 11, 27), []
+    answer = {"file": FULL.replace(b"27-Nov-2026", b"26-Nov-2026")}
+    monkeypatch.setattr(nse_data, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(nse_data, "_get", lambda u: asked.append(u) or answer["file"])
+    note = tmp_path / "holiday_20261127.txt"
+    stamp = lambda day: os.utime(note, (datetime(2026, 11, day, 19).timestamp(),) * 2)
+
+    assert nse_data.fetch_day(fri, log=str, with_index=False) == (None, None) and note.exists()
+    stamp(27)
+    assert nse_data.holiday_note(fri) == note and nse_data.holiday_note(fri, settled=True) is None
+    asked.clear()
+    assert nse_data.fetch_day(fri, log=str, with_index=False) == (None, None) and asked      # a real holiday: asked again...
+    stamp(30)
+    asked.clear()
+    assert nse_data.fetch_day(fri, log=str, with_index=False) == (None, None) and not asked  # ...and then never more
+
+    stamp(27)
+    answer["file"] = FULL                                                                    # it was only late
+    stocks, _ = nse_data.fetch_day(fri, log=str, with_index=False)
+    assert list(stocks.index) == ["RELIANCE", "TCS"]
+    assert not note.exists() and (tmp_path / "bhav_20261127.bin").exists() and nse_data.holiday_note(thu) is None
+
+
 if __name__ == "__main__":
     test_formats()
     test_merge_rules()
